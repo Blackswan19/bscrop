@@ -363,10 +363,16 @@ div#bottomLinks a {
     text-transform: capitalize;
         }
 svg#settingsBtn {
-    position: absolute;
-    right: 10px;
-    width: 30px;
-    height: 30px;
+position: absolute;
+    right: 5px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    border-radius: 50%;
+    padding: 4px;
+}
+svg#settingsBtn:hover{
+    background: rgb(0 0 0 / 63%);
 }
         .delete-fav {
             position: absolute;
@@ -436,7 +442,7 @@ svg#settingsBtn {
         }
 
         .bottom-link:hover {
-            background: rgba(255, 255, 255, 0.215);
+            background: rgb(0 0 0 / 63%);
             color: white;
         }
 
@@ -469,8 +475,8 @@ svg#settingsBtn {
         }*/
 
         .menu-item {
-padding: 6px 10px;
-    font-size: 14px;
+padding: 8px;
+    font-size: 15px;
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -481,7 +487,7 @@ padding: 6px 10px;
         }
 
         .menu-item:hover {
-            background: rgba(255, 255, 255, 0.215);
+            background: rgb(0 0 0 / 63%);
         }
 
         /* Popups */
@@ -557,7 +563,7 @@ position: absolute;
     <div class="toolbar" id="toolbar">
         <div class="maincontentsection">
             <div class="address-bar-container">
-                <svg class="search-icon" id="searchIcon" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M380.77-335.39q-102.46 0-173.54-71.07-71.07-71.08-71.07-173.54t71.07-173.54q71.08-71.07 173.54-71.07t173.54 71.07q71.07 71.08 71.07 173.54 0 42.85-14.38 81.85-14.39 39-38.39 67.84l230.16 230.16q8.31 8.3 8.5 20.88.19 12.58-8.5 21.27t-21.08 8.69q-12.38 0-21.07-8.69L530.46-388.16q-30 24.77-69 38.77-39 14-80.69 14Zm0-59.99q77.31 0 130.96-53.66 53.66-53.65 53.66-130.96t-53.66-130.96q-53.65-53.66-130.96-53.66t-130.96 53.66Q196.15-657.31 196.15-580t53.66 130.96q53.65 53.66 130.96 53.66Z"/></svg>
+                <svg class="search-icon" id="searchIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9.5,16q-2.72,0-4.61-1.89Q3,12.23 3,9.5Q3,6.77 4.89,4.89T9.5,3t4.61,1.89T16,9.5q0,1.1-0.35,2.07T14.7,13.3l5.6,5.6q0.28,0.28 0.28,0.7q0,0.42-0.28,0.7q-0.27,0.27-0.7,0.27T18.9,20.3l-5.6-5.6q-0.75,0.6-1.72,0.95T9.5,16Zm0-2q1.88,0 3.19-1.31T14,9.5T12.69,6.31T9.5,5T6.31,6.31T5,9.5t1.31,3.19T9.5,14Z"/></svg>
                 <input type="text" id="url-bar" placeholder="Enter query here..." autocomplete="off">
                 <span id="clearBtn">✕</span>
                 <svg id="settingsBtn" onclick="toggleSettings()" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M170-260q-12.75 0-21.37-8.63-8.63-8.63-8.63-21.38 0-12.76 8.63-21.37Q157.25-320 170-320h428.46q12.75 0 21.38 8.63 8.62 8.63 8.62 21.38 0 12.76-8.62 21.37-8.63 8.62-21.38 8.62H170Zm586.77-59.15L620.85-454.69Q610-465.54 610-480q0-14.46 10.85-25.31l135.92-135.15q8.31-8.31 20.88-8.5 12.58-.19 21.27 8.5t8.69 21.08q0 12.38-8.69 21.07L679.46-480l119.46 118.69q8.69 8.18 8.69 20.82t-8.69 21.34q-8.18 8.3-20.82 8.3t-21.33-8.3ZM170-450q-12.75 0-21.37-8.63-8.63-8.63-8.63-21.38 0-12.76 8.63-21.37Q157.25-510 170-510h311.54q12.75 0 21.37 8.63 8.63 8.63 8.63 21.38 0 12.76-8.63 21.37-8.62 8.62-21.37 8.62H170Zm0-190q-12.75 0-21.37-8.63-8.63-8.63-8.63-21.38 0-12.76 8.63-21.37Q157.25-700 170-700h428.46q12.75 0 21.38 8.63 8.62 8.63 8.62 21.38 0 12.76-8.62 21.37-8.63 8.62-21.38 8.62H170Z"/></svg>
@@ -588,10 +594,9 @@ position: absolute;
                 <div class="bottom-link" onclick="pasteToUrlBar()" title="Paste into search bar">
                     <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M212.31-140q-29.92 0-51.12-21.19Q140-182.39 140-212.31v-535.38q0-29.92 21.19-51.12Q182.39-820 212.31-820h176.23q8.31-29.23 33.96-48.46t57.5-19.23q33.08 0 58.42 19.23 25.35 19.23 33.66 48.46h175.61q29.92 0 51.12 21.19Q820-777.61 820-747.69v535.38q0 29.92-21.19 51.12Q777.61-140 747.69-140H212.31Zm0-60h535.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-535.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H660v68.46q0 15.46-10.35 25.81-10.34 10.34-25.81 10.34H336.16q-15.47 0-25.81-10.34Q300-676.08 300-691.54V-760h-87.69q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v535.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85Zm293.5-565.73q10.34-10.35 10.34-25.81 0-15.46-10.34-25.81-10.35-10.34-25.81-10.34-15.46 0-25.81 10.34-10.34 10.35-10.34 25.81 0 15.46 10.34 25.81 10.35 10.35 25.81 10.35 15.46 0 25.81-10.35Z"/></svg>
                 </div>
-                <span style="    background: rgb(255 255 255 / 30%);
+                <span style="    background:rgba(255, 255, 255, 0.215);
     backdrop-filter: blur(30px);
     font-weight: 200;
-    border: 0.5px solid rgba(255, 255, 255, 0.1);
     border-radius: 999px;
     padding: 4px 10px;">BSearchin</span>
                 <div class="bottom-link" onclick="clearAllHistory()" title="Delete all search history">
