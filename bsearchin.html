@@ -125,8 +125,8 @@ a {
     max-width: 680px;
     margin: 0 auto;
     font-weight: 200;
-    border: 0.5px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(30px);
+    border: 0.5px solid rgba(255, 255, 255, 0);
+    backdrop-filter: blur(3px);
     border-radius: 999px;
     display: flex;
     justify-content: center;
@@ -138,7 +138,7 @@ a {
     background: rgba(255, 255, 255, 0.215);
 }
         #url-bar {
-    width: 100%;
+   width: 100%;
     height: 45px;
     border-radius: 9999px;
     padding: 0 50px;
@@ -148,7 +148,7 @@ a {
     transition: background 0.4s ease;
     font-weight: 200;
     border: none;
-    background: transparent;
+    background: rgb(255 255 255 / 10%);
     box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f;
         }
         #url-bar::placeholder{
@@ -398,7 +398,7 @@ svg#settingsBtn {
     left: 50%;
     transition: all 0.4s ease;
     transform: translateX(-50%);
-    backdrop-filter: blur(30px);
+    backdrop-filter: blur(3px);
     border-radius: 9999px;
     display: flex;
     gap: 5px;
@@ -409,7 +409,6 @@ svg#settingsBtn {
     padding: 2px;
     font-size: 15px;
     background: rgb(255 255 255 / 10%);
-    backdrop-filter: blur(30px);
     font-weight: 200;
     border: none;
     box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f;
@@ -443,10 +442,10 @@ svg#settingsBtn {
 
        /* Settings Menu */
 .settings-menu {
-   position: absolute;
+  position: absolute;
     bottom: calc(100% + 12px);
     right: 0;
-    backdrop-filter: blur(30px);
+    backdrop-filter: blur(3px);
     border-radius: 25px;
     z-index: 2000;
     display: none;
@@ -454,8 +453,9 @@ svg#settingsBtn {
     padding: 8px;
     border: none;
     min-width: 160px;
-    margin: 1px 0;
     box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f;
+    margin: 5px -10px;
+    background: rgb(255 255 255 / 10%);
 }
 
 .toolbar.bottom .settings-menu {
@@ -666,7 +666,7 @@ position: absolute;
     <script>
         let currentBg = localStorage.getItem('backgroundImage') || localStorage.getItem('bsBackground') || '';
         let currentColor = localStorage.getItem('bsBackgroundColor') || '#0a0f1c';
-document.addEventListener('contextmenu', e => e.preventDefault());
+// document.addEventListener('contextmenu', e => e.preventDefault());
         function applyBackground() {
             const container = document.getElementById('bgContainer');
             if (currentBg) {
