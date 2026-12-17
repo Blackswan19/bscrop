@@ -1,4 +1,404 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <link rel="icon" type="image/x-icon" href="search_in_logo.png"> <title>BSearchin | Saved sites</title> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <style> @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap'); * { -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; scrollbar-width: thin; letter-spacing: .3px; scrollbar-color: rgba(255,255,255,.648) transparent; box-sizing: border-box; } body { -webkit-user-select: none; user-select: none; background-color: #000; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; } .background-container, .blur-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-position: center; background-repeat: no-repeat; background-size: cover; } .background-container { z-index: -1; opacity: 70%; } .blur-background { filter: blur(20px); opacity: .35; z-index: -2; } .app-container { width: 100%; overflow: hidden; position: relative; height: 100vh; background: rgb(0 0 0 / 52%); } /* HEADER */ .header { padding: 20px 0; display: flex; justify-content: space-around; align-items: center; position: absolute; top: 0; background: linear-gradient(180deg, #000000d9 50%, transparent); width: 100%; z-index: 100; } .header-left { display: flex; align-items: center; gap: 12px; } .header-title { font-size: 17px; font-weight: 600; letter-spacing: -.3px; } /* SEARCH */ .search-container { position: relative; display: flex; justify-content: flex-start; align-items: center; gap: 3px; padding: 0 10px; border-radius: 9999px; max-width: 250px; width: 55%; backdrop-filter: blur(3px); box-shadow: inset -.8px 0 0 #00000047, inset 0 .8px 0 #ffffff1f, inset .8px 0 0 #00000047, inset 0 -.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); height: 45px; } .search-bar { background: transparent; border: none; outline: none; font-size: 16px; color: white; width: 100%; min-width: 0; } .search-bar::placeholder { color: rgba(255,255,255,.65); } /* TOOLBAR */ .toolbar { display: flex; padding: 12px 24px; gap: 8px; display: none; overflow-x: auto; scrollbar-width: none; background: rgba(255,255,255,.03); } .category-btn { padding: 6px 14px; background: rgba(255,255,255,.1); border: none; border-radius: 9999px; color: white; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: all .2s ease; } .category-btn.active, .category-btn:hover { background: white; color: black; } /* WEBSITE LIST */ .websites-container { padding: 80px 10px 20px 5px; display: flex; overflow-y: auto; height: 100vh; flex-direction: column; gap: 12px; } .website-card { display: flex; align-items: center; gap: 15px; cursor: pointer; padding: 5px 0px 5px 5px; border-radius: 99px; width: 100%; min-width: 0; box-sizing: border-box; transition: background .2s ease; } .website-card:hover { backdrop-filter: blur(10px); background-color: rgba(255,255,255,.215); } /* WEBSITE ICON */ .icon-wrapper { border-radius: 22px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; flex-shrink: 0; width: 45px; height: 45px; } .website-card img { width: 45px; height: 45px; object-fit: contain; } /* WEBSITE TITLE */ .website-title { font-size: 15px; font-weight: 500; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #f1f1f1; flex: 1; min-width: 0; } /* DELETE BUTTON - RIGHT SIDE */ .delete-btn { position: static; flex-shrink: 0; background: transparent; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; border: none; transition: all .2s ease; z-index: 2;opacity: 60%; margin-right: 5px; } .delete-btn:hover { background: black; opacity: 100%; color: red; } .delete-btn:active { transform: scale(.85); } .delete-btn svg { width: 21px; height: 21px; } /* EMPTY MESSAGE */ .empty-message { text-align: center; color: rgba(255,255,255,.5); font-size: 17px; padding: 60px 20px; } /* ADD BUTTON */ .add-btn { width: 40px; height: 40px; background: transparent; color: white; border: none; border-radius: 50%; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1000; transition: transform .3s ease; } .add-btn:active { transform: scale(.9); } /* TRAFFIC LIGHTS */ .traffic-lights { display: flex; gap: 8px; } .light { width: 12px; height: 12px; border-radius: 50%; } .close { background: #ff5f57; } .minimize { background: #ffbd2e; } .maximize { background: #28c840; } /* MOBILE */ @media (max-width: 480px) { .header { padding: 18px 10px; gap: 8px; } .search-container { width: 55%; } .website-card { gap: 12px; } .website-title { font-size: 14px; } } </style> </head> <body> <div class="blur-background" id="blurBg"></div> <div class="background-container" id="bgContainer"></div> <div class="app-container"> <div class="header"> <div class="search-container"> <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"> <path d="M380.77-335.39q-102.46 0-173.54-71.07-71.07-71.08-71.07-173.54t71.07-173.54q71.08-71.07 173.54-71.07t173.54 71.07q71.07 71.08 71.07 173.54 0 42.85-14.38 81.85-14.39 39-38.39 67.84l230.16 230.16q8.31 8.3 8.5 20.88.19 12.58-8.5 21.27t-21.08 8.69q-12.38 0-21.07-8.69L530.46-388.16q-30 24.77-69 38.77-39 14-80.69 14Zm0-59.99q77.31 0 130.96-53.66 53.66-53.65 53.66-130.96t-53.66-130.96q-53.65-53.66-130.96-53.66t-130.96 53.66Q196.15-657.31 196.15-580t53.66 130.96q53.65 53.66 130.96 53.66Z"/> </svg> <input type="text" id="search-input" class="search-bar" placeholder="Search here..." autocomplete="off" > </div> <div style=" box-shadow: inset -.8px 0 0 #00000047, inset 0 .8px 0 #ffffff1f, inset .8px 0 0 #00000047, inset 0 -.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); display: flex; gap: 10px; border-radius: 999px; padding: 0 5px; height: 45px; justify-content: center; align-items: center; backdrop-filter: blur(3px); "> <button class="add-btn" id="add-website-btn"> <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"> <path d="M458.62-148.63Q450-157.25 450-170v-280H170q-12.75 0-21.37-8.63-8.63-8.63-8.63-21.38 0-12.76 8.63-21.37Q157.25-510 170-510h280v-280q0-12.75 8.63-21.37 8.63-8.63 21.38-8.63 12.76 0 21.37 8.63Q510-802.75 510-790v280h280q12.75 0 21.37 8.63 8.63 8.63 8.63 21.38 0 12.76-8.63 21.37Q802.75-450 790-450H510v280q0 12.75-8.63 21.37-8.63 8.63-21.38 8.63-12.76 0-21.37-8.63Z"/> </svg> </button> <a href="https://blackswan19.github.io/bscrop/bsearchin" style=" display:flex; align-items:center; justify-content:center; width:40px; height:40px; "> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"> <path d="M6.31,21.5q-0.76,0-1.28-.52T4.5,19.69V4.31q0-.76.52-1.28T6.31,2.5h7.62q.41,0 .77.17t.61.49l3.76,4.51q.21.25.32.54T19.5,8.83v9q0 .45-.41.62t-.74-.15l-3.4-3.44q.28-.41.41-.86t.14-1q0-1.45-1.03-2.47T12,9.5T9.53,10.53T8.5,13t1.03,2.47T12,16.5q.53,0 .98-.13t.88-.42l4.03,4.01q.43.43.2.98T17.26,21.5H6.31Zm4.28-7.09Q10,13.83 10,13t.59-1.41T12,11t1.41.59Q14,12.18 14,13t-.59,1.41T12,15t-1.41-.59Z"/> </svg> </a> </div> </div> <div class="toolbar" id="categories"> <button class="category-btn active" data-category="all">All</button> </div> <div class="websites-container" id="websites-container"></div> </div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/x-icon" href="search_in_logo.png">
+    <title>BSearchin | Saved sites</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            scrollbar-width: thin;
+            letter-spacing: .3px;
+            scrollbar-color: rgba(255,255,255,.648) transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            -webkit-user-select: none;
+            user-select: none;
+            background-color: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-container,
+        .blur-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .background-container {
+            z-index: -1;
+            opacity: 70%;
+        }
+
+        .blur-background {
+            filter: blur(20px);
+            opacity: .35;
+            z-index: -2;
+        }
+
+        .app-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            height: 100vh;
+            background: rgb(0 0 0 / 52%);
+        }
+
+        /* HEADER */
+
+        .header {
+           padding: 20px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    background: linear-gradient(180deg, #000000d9 50%, transparent);
+    width: 100%;
+    z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-title {
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: -.3px;
+        }
+
+        /* SEARCH */
+
+        .search-container {
+            position: relative;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 3px;
+            padding: 0 10px;
+            border-radius: 9999px;
+            max-width: 250px;
+            width: 55%;
+            backdrop-filter: blur(3px);
+            box-shadow:
+                inset -.8px 0 0 #00000047,
+                inset 0 .8px 0 #ffffff1f,
+                inset .8px 0 0 #00000047,
+                inset 0 -.8px 0 #ffffff1f;
+            background: rgb(255 255 255 / 10%);
+            height: 45px;
+        }
+
+        .search-bar {
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: white;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .search-bar::placeholder {
+            color: rgba(255,255,255,.65);
+        }
+
+        /* TOOLBAR */
+
+        .toolbar {
+            display: flex;
+            padding: 12px 24px;
+            gap: 8px;
+            display: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+            background: rgba(255,255,255,.03);
+        }
+
+        .category-btn {
+            padding: 6px 14px;
+            background: rgba(255,255,255,.1);
+            border: none;
+            border-radius: 9999px;
+            color: white;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* WEBSITE LIST */
+
+        .websites-container {
+               padding: 80px 10px 20px 10px;
+    display: flex;
+    overflow-y: auto;
+    height: 100vh;
+    flex-direction: column;
+    gap: 15px;
+        }
+
+        .website-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            padding: 5px 0px 5px 5px;
+            border-radius: 99px;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            transition: background .2s ease;
+        }
+
+        .website-card:hover {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255,255,255,.215);
+        }
+
+        /* WEBSITE ICON */
+
+        .icon-wrapper {
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+            width: 45px;
+            height: 45px;
+        }
+
+        .website-card img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        /* WEBSITE TITLE */
+
+        .website-title {
+            font-size: 15px;
+            font-weight: 500;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #f1f1f1;
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* DELETE BUTTON - RIGHT SIDE */
+
+        .delete-btn {
+           position: static;
+    flex-shrink: 0;
+    background: transparent;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    transition: all .2s ease;
+    z-index: 2;opacity: 60%;
+    margin-right: 5px;
+        }
+
+.delete-btn:hover {
+background: black;
+    opacity: 100%;
+    color: red;
+        }
+
+        .delete-btn:active {
+            transform: scale(.85);
+        }
+
+        .delete-btn svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        /* EMPTY MESSAGE */
+
+        .empty-message {
+            text-align: center;
+            color: rgba(255,255,255,.5);
+            font-size: 17px;
+            padding: 60px 20px;
+        }
+
+        /* ADD BUTTON */
+
+        .add-btn {
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: transform .3s ease;
+        }
+
+        .add-btn:active {
+            transform: scale(.9);
+        }
+
+        /* TRAFFIC LIGHTS */
+
+        .traffic-lights {
+            display: flex;
+            gap: 8px;
+        }
+
+        .light {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .close { background: #ff5f57; }
+        .minimize { background: #ffbd2e; }
+        .maximize { background: #28c840; }
+    </style>
+</head>
+
+<body>
+
+    <div class="blur-background" id="blurBg"></div>
+    <div class="background-container" id="bgContainer"></div>
+
+    <div class="app-container">
+
+        <div class="header">
+
+            <div class="search-container">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     height="24px"
+                     viewBox="0 -960 960 960"
+                     width="24px"
+                     fill="#e3e3e3">
+                    <path d="M380.77-335.39q-102.46 0-173.54-71.07-71.07-71.08-71.07-173.54t71.07-173.54q71.08-71.07 173.54-71.07t173.54 71.07q71.07 71.08 71.07 173.54 0 42.85-14.38 81.85-14.39 39-38.39 67.84l230.16 230.16q8.31 8.3 8.5 20.88.19 12.58-8.5 21.27t-21.08 8.69q-12.38 0-21.07-8.69L530.46-388.16q-30 24.77-69 38.77-39 14-80.69 14Zm0-59.99q77.31 0 130.96-53.66 53.66-53.65 53.66-130.96t-53.66-130.96q-53.65-53.66-130.96-53.66t-130.96 53.66Q196.15-657.31 196.15-580t53.66 130.96q53.65 53.66 130.96 53.66Z"/>
+                </svg>
+
+                <input
+                    type="text"
+                    id="search-input"
+                    class="search-bar"
+                    placeholder="Search here..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <div style="
+                box-shadow:
+                    inset -.8px 0 0 #00000047,
+                    inset 0 .8px 0 #ffffff1f,
+                    inset .8px 0 0 #00000047,
+                    inset 0 -.8px 0 #ffffff1f;
+                background: rgb(255 255 255 / 10%);
+                display: flex;
+                gap: 10px;
+                border-radius: 999px;
+                padding: 0 5px;
+                height: 45px;
+                justify-content: center;
+                align-items: center;
+                backdrop-filter: blur(3px);
+            ">
+
+                <button class="add-btn" id="add-website-btn">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         height="24px"
+                         viewBox="0 -960 960 960"
+                         width="24px"
+                         fill="#e3e3e3">
+                        <path d="M458.62-148.63Q450-157.25 450-170v-280H170q-12.75 0-21.37-8.63-8.63-8.63-8.63-21.38 0-12.76 8.63-21.37Q157.25-510 170-510h280v-280q0-12.75 8.63-21.37 8.63-8.63 21.38-8.63 12.76 0 21.37 8.63Q510-802.75 510-790v280h280q12.75 0 21.37 8.63 8.63 8.63 8.63 21.38 0 12.76-8.63 21.37Q802.75-450 790-450H510v280q0 12.75-8.63 21.37-8.63 8.63-21.38 8.63-12.76 0-21.37-8.63Z"/>
+                    </svg>
+
+                </button>
+
+                <a href="https://blackswan19.github.io/bscrop/bsearchin"
+                   style="
+                       display:flex;
+                       align-items:center;
+                       justify-content:center;
+                       width:40px;
+                       height:40px;
+                   ">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         height="24px"
+                         width="24px"
+                         fill="#e3e3e3">
+                        <path d="M6.31,21.5q-0.76,0-1.28-.52T4.5,19.69V4.31q0-.76.52-1.28T6.31,2.5h7.62q.41,0 .77.17t.61.49l3.76,4.51q.21.25.32.54T19.5,8.83v9q0 .45-.41.62t-.74-.15l-3.4-3.44q.28-.41.41-.86t.14-1q0-1.45-1.03-2.47T12,9.5T9.53,10.53T8.5,13t1.03,2.47T12,16.5q.53,0 .98-.13t.88-.42l4.03,4.01q.43.43.2.98T17.26,21.5H6.31Zm4.28-7.09Q10,13.83 10,13t.59-1.41T12,11t1.41.59Q14,12.18 14,13t-.59,1.41T12,15t-1.41-.59Z"/>
+                    </svg>
+
+                </a>
+
+            </div>
+        </div>
+
+        <div class="toolbar" id="categories">
+            <button class="category-btn active" data-category="all">All</button>
+        </div>
+
+        <div class="websites-container" id="websites-container"></div>
+
+    </div>
+
     <script>
         "use strict";
 
