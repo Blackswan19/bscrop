@@ -1,231 +1,436 @@
-<html lang="en"><head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> <title>BsTv</title> <link rel="icon" type="image/x-icon" href="https://i.ibb.co/27GXWVgg/BS.png"> <style> @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); :root { --glass: rgba(30, 30, 36, 0.78); --glass-light: rgba(255, 255, 255, 0.2); } * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #000; color: white; overflow: hidden; height: 100vh; touch-action: manipulation; } .container { position: relative; width: 100vw; height: 100vh; overflow: hidden; } * { -webkit-tap-highlight-color: transparent; } body { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; } #bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) saturate(1.4); transform: scale(1.08); z-index: 1; opacity: 0.75; transition: all 0.4s ease; } /* Main Video */ #main-video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; max-width: 98%; border-radius: 80px; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.75); transition: all 0.4s ease; width: 100%; } #main-video.rotated { transform: translate(-50%, -50%) rotate(90deg); } .ui-overlay { position: absolute; inset: 0; z-index: 10; pointer-events: none; } .top-bar { position: absolute; top: 0; left: 0; right: 0; padding: 20px 10px; display: flex; justify-content: space-between; align-items: center; z-index: 30; transition: opacity 0.4s ease; } .header { font-size: 35px; font-weight: 700; background: white; -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: flex; justify-content: center; align-items: center; gap: 5px; } .cinema-btn{ border: 0; border-radius: 9999px; padding: 5px 11px; cursor: pointer; pointer-events: auto; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); height: 45px; width: 45px; display: flex; justify-content: center; align-items: center; } .cinema-btn svg { width: 23px; height: 23px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } #repeat-btn.active { background: rgba(255,255,255,.22); color: white; } #repeat-btn.active svg { filter: drop-shadow(0 0 4px rgba(255,255,255,.55)); } .fullscreen-btn, .rotate-btn { font-size: 15px; font-weight: 400; cursor: pointer; pointer-events: auto; display: flex; background-color: transparent; border: none; align-items: center; padding: 0; } .mainoptions { display: flex; justify-content: space-between; align-items: center; border-radius: 9999px; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); padding: 0px 10px; gap: 20px; } .controls { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); border-radius: 9999px; display: flex; align-items: center; max-width: 700px; width: 100%; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); font-weight: 200; pointer-events: auto; gap: 5px; height: 45px; padding: 0 3px; scrollbar-width: none; overflow: scroll; } svg { width: 25px; height: 25px; fill: white; } .control-btn { background: transparent; border: none; color: white; font-size: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.25s ease; cursor: pointer; width: 40px; height: 40px; } .control-btn:hover { background: rgba(255,255,255,0.18); } button#play-pause svg { width: 35px; height: 35px; } .progress-wrapper { flex: 1; position: relative; height: 28px; display: flex; align-items: center; cursor: pointer; } input { appearance: unset; background: #ffffff5e; border-radius: 99px; } .progress-container { width: 100%; height: 5px; background: rgb(255 255 255 / 17%); border-radius: 9999px; position: relative; transition: height 0.2s ease; } .controls:hover .progress-container { height: 7px; } #progress { height: 100%; background: white; border-radius: 9999px; width: 0%; position: relative; } #progress::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; background: white; border-radius: 50%; opacity: 0; transition: all 0.2s ease; } .progress-wrapper:hover #progress::after { opacity: 1; } .time { font-size: 13.5px; font-weight: 500; min-width: 92px; text-align: center; } .volume-group { display: flex; align-items: center; gap: 8px; } #volume-slider { width: 110px; accent-color: white; height: 3px; } input#opacity-slider, input#blur-slider { width: 110px; accent-color: white; height: 3px; } .settings { position: absolute; top: 75px; right: 10px; width: 300px; border-radius: 15px; padding: 0 8px 15px 8px; z-index: 30; transition: all 0.4s ease; pointer-events: auto; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); text-align: center; line-height: 30px; } button#volume-btn svg { width: 22px; height: 22px; } .ui-hidden .top-bar { opacity: 1; pointer-events: none; } .ui-hidden .top-bar > .header, .ui-hidden .top-bar .mainoptions { opacity: 0; pointer-events: none; } .ui-hidden .cinema-btn { opacity: 1; pointer-events: auto; } .ui-hidden .controls, .ui-hidden .settings { opacity: 0; pointer-events: none; } .ui-hidden #main-video { max-width: 95%; border-radius: 12px; } /* Mobile enhancements */ @media (max-width: 768px) { .controls { max-width: 92%; padding: 0 10px; } .control-btn:hover,#repeat-btn.active { background: rgba(255, 255, 255, 0); } .settings { position: absolute; top: 75px; right: 10px; } .header { font-size: 28px; } #main-video{ height: 98vh; max-height: 100vh; border-radius: 30px; } .ui-hidden #main-video { max-width: 100%; height: 100vh; } .progress-wrapper{ display: none; } } </style> </head> <body> <div class="container" id="main-container"> <!-- Blurred Background Video --> <video id="bg-video" loop="" muted="" playsinline=""></video> <!-- Main Video --> <video id="main-video" playsinline=""></video> <div class="ui-overlay"> <!-- Top Bar --> <div class="top-bar" id="top-bar"> <div class="header"><svg style=" width: 50px; height: 50px; display: flex; justify-content: center; align-items: center;" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M210-280h540q37.23 0 63.62-26.38Q840-332.77 840-370v-220q0-37.23-26.38-63.62Q787.23-680 750-680H210q-37.23 0-63.62 26.38Q120-627.23 120-590v220q0 37.23 26.38 63.62Q172.77-280 210-280Zm90 60h-90q-62.15 0-106.08-43.92Q60-307.85 60-370v-220q0-62.15 43.92-106.08Q147.85-740 210-740h540q62.15 0 106.08 43.92Q900-652.15 900-590v220q0 62.15-43.92 106.08Q812.15-220 750-220h-90q0 14.69-10.35 25.04-10.34 10.34-25.04 10.34H335.39q-14.7 0-25.04-10.34Q300-205.31 300-220Zm180-260Z"></path></svg>BsTv</div> <div style="display: flex; gap: 10px;"> <div class="mainoptions"> <button class="rotate-btn" id="rotate-btn"> <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m528.61-875.69 100.47 100.46q8.3 8.31 8.5 20.88.19 12.58-8.5 21.27-8.7 8.7-21.08 8.7-12.38 0-21.08-8.7L421.54-898.46q-10.08-10.08-5.48-23.25 4.59-13.17 18.79-15.64 11.69-1.65 22.56-2.15 10.88-.5 22.59-.5 95.15 0 178.81 35.96 83.65 35.96 146.46 98.77 62.81 62.81 98.77 146.46Q940-575.15 940-480q0 12.75-8.63 21.37-8.63 8.63-21.38 8.63-12.76 0-21.37-8.63Q880-467.25 880-480q0-75.62-26.88-143.69-26.89-68.08-73.81-120.85-46.93-52.77-111.31-87.35-64.39-34.57-139.39-43.8ZM431.39-84.31 330.92-184.77q-8.3-8.31-8.5-20.88-.19-12.58 8.5-21.27 8.7-8.7 21.08-8.7 12.38 0 21.08 8.7L538.46-61.54q10.08 10.08 5.54 23.5t-18.78 15.27q-11.72 1.85-22.61 2.31Q491.72-20 480-20q-94.87 0-178.73-35.94-83.85-35.94-146.62-98.71-62.77-62.77-98.71-146.62Q20-385.13 20-480q0-12.75 8.63-21.37Q37.26-510 50.01-510q12.76 0 21.37 8.63Q80-492.75 80-480q0 75.62 26.88 143.69 26.89 68.08 73.81 120.85 46.93 52.77 111.31 87.35 64.39 34.57 139.39 43.8Zm73.07-121.54L205.69-505.23q-10.08-10.14-15.57-23.05-5.5-12.91-5.5-26.74 0-13.83 5.5-26.72 5.49-12.9 15.57-23.03l149.54-149.54q10.14-10.23 23.05-15.34 12.91-5.12 26.74-5.12 13.83 0 26.72 5.12 12.9 5.11 23.03 15.34l298.77 298.77q10.08 10.14 15.58 23.05 5.49 12.91 5.49 26.74 0 13.83-5.49 26.72-5.5 12.9-15.58 23.03L604-205.85q-10.14 10.23-23.05 15.35-12.91 5.11-26.74 5.11-13.82 0-26.72-5.11-12.9-5.12-23.03-15.35Zm40.92-43.38q3.47 3.46 8.85 3.46 5.39 0 8.85-3.46l147.69-147.69q3.46-3.46 3.46-8.85 0-5.38-3.46-8.85L413.85-711.54Q410.38-715 405-715q-5.39 0-8.85 3.46L248.46-563.85Q245-560.39 245-555q0 5.38 3.46 8.85l296.92 296.92Zm-65.76-231.15Zm-104.77-74.85q12.3 0 20.42-8.52 8.11-8.51 8.11-19.87 0-12.3-8.11-20.42-8.11-8.11-20.51-8.11-11.45 0-19.88 8.11-8.42 8.11-8.42 20.51 0 11.45 8.52 19.88 8.52 8.42 19.87 8.42Z"></path></svg> </button> <button class="fullscreen-btn" id="fullscreen-btn"> <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M212.31-140Q182-140 161-161q-21-21-21-51.31V-330q0-12.77 8.62-21.38Q157.23-360 170-360t21.38 8.62Q200-342.77 200-330v117.69q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85H330q12.77 0 21.38 8.62Q360-182.77 360-170t-8.62 21.38Q342.77-140 330-140H212.31Zm535.38 0H630q-12.77 0-21.38-8.62Q600-157.23 600-170t8.62-21.38Q617.23-200 630-200h117.69q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46V-330q0-12.77 8.62-21.38Q777.23-360 790-360t21.38 8.62Q820-342.77 820-330v117.69Q820-182 799-161q-21 21-51.31 21ZM140-630v-117.69Q140-778 161-799q21-21 51.31-21H330q12.77 0 21.38 8.62Q360-802.77 360-790t-8.62 21.38Q342.77-760 330-760H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46V-630q0 12.77-8.62 21.38Q182.77-600 170-600t-21.38-8.62Q140-617.23 140-630Zm620 0v-117.69q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H630q-12.77 0-21.38-8.62Q600-777.23 600-790t8.62-21.38Q617.23-820 630-820h117.69Q778-820 799-799q21 21 21 51.31V-630q0 12.77-8.62 21.38Q802.77-600 790-600t-21.38-8.62Q760-617.23 760-630Z"></path></svg> </button> </div> <button class="cinema-btn" id="cinema-btn" type="button" aria-label="Hide options" title="Hide options"><svg class="hide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button> </div> </div> <!-- Controls --> <div class="controls" id="controls"> <button class="control-btn" id="rewind"> <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M368.46-506.15h-33.84q-10.31 0-17.08-6.77-6.77-6.77-6.77-17.08 0-10.31 6.77-17.08 6.77-6.77 17.08-6.77h57.69q10.31 0 17.07 6.77 6.77 6.77 6.77 17.08v180q0 10.31-6.77 17.08-6.76 6.77-17.07 6.77t-17.08-6.77q-6.77-6.77-6.77-17.08v-156.15Zm135.39 180q-17 0-28.5-11.5t-11.5-28.5v-147.7q0-17 11.5-28.5t28.5-11.5h75.38q17 0 28.5 11.5t11.5 28.5v147.7q0 17-11.5 28.5t-28.5 11.5h-75.38Zm12.3-47.7h50.77q2.31 0 3.47-1.15 1.15-1.15 1.15-3.46v-123.08q0-2.31-1.15-3.46-1.16-1.15-3.47-1.15h-50.77q-2.3 0-3.46 1.15-1.15 1.15-1.15 3.46v123.08q0 2.31 1.15 3.46 1.16 1.15 3.46 1.15ZM347.39-126.77q-61.85-26.77-107.85-72.77-46-46-72.77-107.85Q140-369.23 140-440q0-12.77 8.62-21.38Q157.23-470 170-470t21.38 8.62Q200-452.77 200-440q0 117 81.5 198.5T480-160q117 0 198.5-81.5T760-440q0-117-81.5-198.5T480-720h-10.62l42.47 42.46q8.92 8.93 8.8 20.89-.11 11.96-8.8 21.26-9.31 9.31-21.39 9.62-12.07.31-21.38-9l-89.92-90.31q-10.85-10.84-10.85-25.3 0-14.47 10.85-25.31L469.85-866q8.92-8.92 21.19-8.81 12.27.12 21.58 9.43 8.69 9.3 9 21.07.3 11.77-9 21.08L469.38-780H480q70.77 0 132.61 26.77 61.85 26.77 107.85 72.77 46 46 72.77 107.85Q820-510.77 820-440q0 70.77-26.77 132.61-26.77 61.85-72.77 107.85-46 46-107.85 72.77Q550.77-100 480-100q-70.77 0-132.61-26.77Z"></path></svg> </button> <button class="control-btn" id="play-pause"> <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M340-302.23v-355.54q0-15.84 10.85-26 10.84-10.15 25.31-10.15 4.61 0 9.53 1.31 4.93 1.3 9.54 3.92l279.84 178.15q8.24 5.62 12.35 13.46 4.12 7.85 4.12 17.08 0 9.23-4.12 17.08-4.11 7.84-12.35 13.46L395.23-271.31q-4.61 2.62-9.54 3.92-4.92 1.31-9.53 1.31-14.47 0-25.31-10.15-10.85-10.16-10.85-26Z"></path></svg> </button> <button class="control-btn" id="forward"> <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M347.39-126.77q-61.85-26.77-107.85-72.77-46-46-72.77-107.85Q140-369.23 140-440q0-70.77 26.77-132.61 26.77-61.85 72.77-107.85 46-46 107.85-72.77Q409.23-780 480-780h10.62l-43.24-43.23q-9.3-9.31-9-21.08.31-11.77 9-21.07 9.31-9.31 21.58-9.43 12.27-.11 21.19 8.81l90.69 90.31q10.85 10.84 10.85 25.31 0 14.46-10.85 25.3l-89.92 90.31q-9.31 9.31-21.38 9-12.08-.31-21.39-9.62-8.69-9.3-8.8-21.26-.12-11.96 8.8-20.89L490.62-720H480q-117 0-198.5 81.5T200-440q0 117 81.5 198.5T480-160q117 0 198.5-81.5T760-440q0-12.77 8.62-21.38Q777.23-470 790-470t21.38 8.62Q820-452.77 820-440q0 70.77-26.77 132.61-26.77 61.85-72.77 107.85-46 46-107.85 72.77Q550.77-100 480-100q-70.77 0-132.61-26.77Zm21.07-379.38h-33.84q-10.31 0-17.08-6.77-6.77-6.77-6.77-17.08 0-10.31 6.77-17.08 6.77-6.77 17.08-6.77h57.69q10.31 0 17.07 6.77 6.77 6.77 6.77 17.08v180q0 10.31-6.77 17.08-6.76 6.77-17.07 6.77t-17.08-6.77q-6.77-6.77-6.77-17.08v-156.15Zm135.39 180q-17 0-28.5-11.5t-11.5-28.5v-147.7q0-17 11.5-28.5t28.5-11.5h75.38q17 0 28.5 11.5t11.5 28.5v147.7q0 17-11.5 28.5t-28.5 11.5h-75.38Zm12.3-47.7h50.77q2.31 0 3.47-1.15 1.15-1.15 1.15-3.46v-123.08q0-2.31-1.15-3.46-1.16-1.15-3.47-1.15h-50.77q-2.3 0-3.46 1.15-1.15 1.15-1.15 3.46v123.08q0 2.31 1.15 3.46 1.16 1.15 3.46 1.15Z"></path></svg> </button> <div class="progress-wrapper" id="progress-wrapper"> <div class="progress-container" id="progress-container"> <div id="progress"></div> </div> </div> <div class="time" id="time">0:00 / 0:00</div> <button class="control-btn" id="repeat-btn" type="button" aria-label="Repeat off" title="Repeat off"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4V7H7a3 3 0 0 0-3 3v1H2v-1a5 5 0 0 1 5-5h10V2Zm5 10v1a5 5 0 0 1-5 5H7v3l-4-4 4-4v3h10a3 3 0 0 0 3-3v-1h2Z"></path></svg> </button> <div class="volume-group"> <button class="control-btn" id="volume-btn"> <svg xmlns="http://www.w3.org/2000/svg" id="Filled" viewBox="0 0 24 24" width="512" height="512"><path d="M20.8,4.293A1,1,0,0,0,19.39,5.707a8.911,8.911,0,0,1,0,12.586A1,1,0,1,0,20.8,19.707,10.911,10.911,0,0,0,20.8,4.293Z"></path><path d="M18.093,7.293a1,1,0,1,0-1.414,1.414,4.664,4.664,0,0,1,0,6.586,1,1,0,1,0,1.414,1.414A6.665,6.665,0,0,0,18.093,7.293Z"></path><path d="M13.819.207A12.055,12.055,0,0,0,6.268,5H5a5.006,5.006,0,0,0-5,5v4a5.006,5.006,0,0,0,5,5H6.269a12.051,12.051,0,0,0,7.55,4.793A1,1,0,0,0,15,22.81V1.19A1,1,0,0,0,13.819.207Z"></path></svg> </button> <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8"> </div> </div> <!-- Settings --> <div class="settings" id="settings-panel"> <h2 style=" text-align: left; display: flex; justify-content: flex-start; align-items: center;gap: 5px; "><svg style=" width: 35px; height: 35px; display: flex; justify-content: center; align-items: center;" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M210-280h540q37.23 0 63.62-26.38Q840-332.77 840-370v-220q0-37.23-26.38-63.62Q787.23-680 750-680H210q-37.23 0-63.62 26.38Q120-627.23 120-590v220q0 37.23 26.38 63.62Q172.77-280 210-280Zm90 60h-90q-62.15 0-106.08-43.92Q60-307.85 60-370v-220q0-62.15 43.92-106.08Q147.85-740 210-740h540q62.15 0 106.08 43.92Q900-652.15 900-590v220q0 62.15-43.92 106.08Q812.15-220 750-220h-90q0 14.69-10.35 25.04-10.34 10.34-25.04 10.34H335.39q-14.7 0-25.04-10.34Q300-205.31 300-220Zm180-260Z"></path></svg>BsTv</h2> <div style="margin-top:0px"> <label>Video</label> <input type="file" id="video-upload" accept="video/*" style="width: 100%; padding: 10px 12px; border-radius: 35px; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); font-weight: 200;"> </div> <div style="margin-top:15px"> <label>Blur Intensity <span id="blur-value">18</span>px</label> <input type="range" id="blur-slider" min="0" max="40" value="18" style="width:100%"> </div> <div style="margin-top:15px"> <label>Background Opacity <span id="opacity-value">0.75</span></label> <input type="range" id="opacity-slider" min="0.1" max="1" step="0.01" value="0.75" style="width:100%"> </div> </div> </div> </div>
-    <script>
-        const mainVideo = document.getElementById('main-video');
-        const bgVideo = document.getElementById('bg-video');
-        const container = document.getElementById('main-container');
-        document.addEventListener('contextmenu', e => e.preventDefault());
-            document.addEventListener("gesturestart", e => e.preventDefault());
-        const playPauseBtn = document.getElementById('play-pause');
-        const progressContainer = document.getElementById('progress-container');
-        const progressBar = document.getElementById('progress');
-        const timeDisplay = document.getElementById('time');
-        const volumeSlider = document.getElementById('volume-slider');
-        const volumeBtn = document.getElementById('volume-btn');
-        const cinemaBtn = document.getElementById('cinema-btn');
-        const fullscreenBtn = document.getElementById('fullscreen-btn');
-        const rotateBtn = document.getElementById('rotate-btn');
-        const repeatBtn = document.getElementById('repeat-btn');
-        
-        let isCinemaMode = false;
-        let isRotated = false;
-        
-        function formatTime(seconds) {
-            if (!seconds) return "0:00";
-            const min = Math.floor(seconds / 60);
-            const sec = Math.floor(seconds % 60);
-            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
-        }
-        
-        function updateProgress() {
-            if (!mainVideo.duration) return;
-            const percent = (mainVideo.currentTime / mainVideo.duration) * 100;
-            progressBar.style.width = `${percent}%`;
-            timeDisplay.textContent = `${formatTime(mainVideo.currentTime)} / ${formatTime(mainVideo.duration)}`;
-        }
-        
-        // Cinema Mode
-        const hideCinemaIcon = `<svg class="hide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
-        const showCinemaIcon = `<svg class="show-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M3 3l7 7M16 3h5v5m0-5-7 7M8 21H3v-5m0 5 7-7m6 7h5v-5m0 5-7-7"/></svg>`;
-        function updateCinemaButton() {
-            cinemaBtn.innerHTML = isCinemaMode ? showCinemaIcon : hideCinemaIcon;
-            cinemaBtn.setAttribute('aria-label', isCinemaMode ? 'Show options' : 'Hide options');
-            cinemaBtn.title = isCinemaMode ? 'Show options' : 'Hide options';
-        }
-        cinemaBtn.addEventListener('click', () => {
-            isCinemaMode = !isCinemaMode;
-            container.classList.toggle('ui-hidden', isCinemaMode);
-            updateCinemaButton();
-        });
-        updateCinemaButton();
+<html lang="en"><head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> <title>BsTv</title> <link rel="icon" type="image/x-icon" href="https://i.ibb.co/27GXWVgg/BS.png"> <style> @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); :root { --glass: rgba(30, 30, 36, 0.78); --glass-light: rgba(255, 255, 255, 0.2); --video-radius: 130px; /* Width slider scales the complete video player uniformly. */ --video-scale: 0.75; } * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; } body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #000; color: white; overflow: hidden; height: 100vh; height: 100dvh; touch-action: manipulation; user-select: none; } .container { position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; } #bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) saturate(1.4); transform: scale(1.08); z-index: 1; opacity: 0.75; transition: all 0.4s ease; } /* Main Video */ #main-video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; width: 100%; height: 100%; max-width: 100%; max-height: 100%; /* Keep the original video proportions while scaling its full player area. */ object-fit: cover; border-radius: var(--video-radius); transform: translate(-50%, -50%) scale(var(--video-scale, 1)); transform-origin: center center; transition: transform 0.3s ease, border-radius 0.3s ease; } #main-video.rotated { transform: translate(-50%, -50%) rotate(90deg) scale(var(--video-scale, 1)); width: min(100vh, 100vw); height: min(100vw, 100vh); object-fit: cover; } .ui-overlay { position: absolute; inset: 0; z-index: 10; pointer-events: none; } .top-bar { position: absolute; top: 0; left: 0; right: 0; padding: 20px 10px; display: flex; justify-content: space-between; align-items: center; z-index: 30; transition: opacity 0.4s ease; } .header { font-size: 35px; font-weight: 700; background: transparent; -webkit-text-fill-color: transparent; display: flex; justify-content: center; align-items: center; gap: 5px; color: white; } .cinema-btn { border: 0; border-radius: 9999px; cursor: pointer; pointer-events: auto; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); height: 45px; width: 45px; display: flex; justify-content: center; align-items: center; } #repeat-btn.active { background: rgba(255,255,255,.22); color: white; } .fullscreen-btn, .rotate-btn { font-size: 15px; font-weight: 400; cursor: pointer; pointer-events: auto; display: flex; background-color: transparent; border: none; align-items: center; padding: 0; } .mainoptions { display: flex; justify-content: space-between; align-items: center; border-radius: 9999px; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); padding: 0px 10px; gap: 20px; } .controls { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); border-radius: 9999px; display: flex; align-items: center; max-width: 700px; width: 100%; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); font-weight: 200; pointer-events: auto; gap: 5px; height: 45px; padding: 0 3px; scrollbar-width: none; overflow: scroll; } .controls::-webkit-scrollbar { display: none; } svg { width: 28px; height: 28px; fill: white; } button#volume-btn svg { width: 23px; height: 23px; } .control-btn { background: transparent; border: none; color: white; font-size: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.25s ease; cursor: pointer; width: 40px; height: 40px; flex-shrink: 0; } .control-btn:hover { background: rgba(255,255,255,0.18); } .progress-wrapper { flex: 1; position: relative; height: 28px; display: flex; align-items: center; cursor: pointer; min-width: 40px; } input { appearance: unset; background: #ffffff5e; border-radius: 99px; } .progress-container { width: 100%; height: 5px; background: rgb(255 255 255 / 17%); border-radius: 9999px; position: relative; transition: height 0.2s ease; } .controls:hover .progress-container { height: 7px; } #progress { height: 100%; background: white; border-radius: 9999px; width: 0%; position: relative; } #progress::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; background: white; border-radius: 50%; opacity: 0; transition: all 0.2s ease; } .progress-wrapper:hover #progress::after { opacity: 1; } .time { font-size: 13.5px; font-weight: 500; min-width: 92px; text-align: center; white-space: nowrap; } .volume-group { display: flex; align-items: center; gap: 8px; } #volume-slider { width: 110px; accent-color: white; height: 3px; } input#opacity-slider, input#blur-slider, input#curve-slider, input#video-width-slider { width: 110px; accent-color: white; height: 4px; } .settings { position: absolute; top: 75px; right: 10px; width: 150px; max-height: calc(100vh - 145px); overflow-y: auto; border-radius: 15px; padding: 0 8px 15px 8px; z-index: 30; transition: all 0.4s ease; pointer-events: auto; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); text-align: center; line-height: 30px; scrollbar-width: none; } .settings::-webkit-scrollbar { display: none; } .ui-hidden .top-bar { opacity: 1; pointer-events: none; } .ui-hidden .top-bar > .header, .ui-hidden .top-bar .mainoptions { opacity: 0; pointer-events: none; } .ui-hidden .cinema-btn { opacity: 1; pointer-events: auto; } .ui-hidden .controls, .ui-hidden .settings { opacity: 0; pointer-events: none; } .ui-hidden #main-video { border-radius: var(--video-radius); } @media (max-width: 768px) { .controls { height: 45px; } .control-btn:hover, #repeat-btn.active { background: rgba(255, 255, 255, 0); } .settings { position: absolute; top: 75px; right: 10px; } .header { font-size: 28px; } #main-video { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover; } .progress-wrapper { display: none; } .time { min-width: 75px; font-size: 12px; } #volume-slider { width: 65px; } } /* Fullscreen always uses the complete screen; width adjustment remains for normal view. */ #main-container:fullscreen #main-video { --video-scale: 1 !important; border-radius: 0; } #main-container:fullscreen #bg-video { border-radius: 0; } /* Responsive layout and fullscreen-only rotation */ #main-container:fullscreen, #main-container:-webkit-full-screen { width: 100vw; height: 100vh; height: 100dvh; background: #000; } #main-container:fullscreen #main-video, #main-container:-webkit-full-screen #main-video { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; border-radius: 0; --video-scale: 1 !important; transform: translate(-50%, -50%); } #main-container:fullscreen #main-video.rotated, #main-container:-webkit-full-screen #main-video.rotated { width: 100dvh; height: 100vw; max-width: none; max-height: none; object-fit: contain; transform: translate(-50%, -50%) rotate(90deg); } #main-container:fullscreen #bg-video, #main-container:-webkit-full-screen #bg-video { width: 100%; height: 100%; border-radius: 0; } #main-container:fullscreen #bg-video.rotated, #main-container:-webkit-full-screen #bg-video.rotated { width: 100dvh; height: 100vw; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg) scale(1.08); } .rotate-btn:disabled { opacity: .4; cursor: not-allowed; } @media (max-width: 768px) { .top-bar { padding: max(12px, env(safe-area-inset-top)) 12px 10px; gap: 8px; } .header { font-size: 23px; gap: 2px; } .mainoptions { gap: 8px; padding: 0 7px; } .cinema-btn { width: 40px; height: 40px; } .controls { width: calc(100% - 20px); max-width: 560px; bottom: max(12px, env(safe-area-inset-bottom)); height: 48px; justify-content: space-between; gap: 2px; padding: 0 5px; overflow: hidden; } .control-btn { width: 35px; height: 35px;} .time { min-width: 70px; font-size: 11px; } .volume-group { gap: 2px; } .settings { top: calc(60px + env(safe-area-inset-top)); right: 10px; width: min(150px, calc(100vw - 20px)); max-height: calc(100dvh - 135px); padding: 8px 10px 14px; } .settings input[type="range"] { max-width: 100%; } #main-video { object-fit: contain; border-radius: min(var(--video-radius), 10vw); } #main-container:fullscreen .controls, #main-container:-webkit-full-screen .controls { width: calc(100% - 20px); } } @media (max-width: 380px) { .header { font-size: 20px; } .controls { gap: 0; } .control-btn { width: 30px; } .time {min-width: 100px; font-size: 15px;} #volume-slider { width: 36px; } #repeat-btn { display: none; } } </style> </head> <body> <div class="container" id="main-container"> <video id="bg-video" loop="" muted="" playsinline=""></video> <video id="main-video" playsinline=""></video> <div class="ui-overlay"> <!-- Top Bar --> <div class="top-bar" id="top-bar"> <div class="header"> <svg style="width:50px;height:50px;display:flex;justify-content:center;align-items:center;" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#e3e3e3"> <path d="M210-280h540q37.23 0 63.62-26.38Q840-332.77 840-370v-220q0-37.23-26.38-63.62Q787.23-680 750-680H210q-37.23 0-63.62 26.38Q120-627.23 120-590v220q0 37.23 26.38 63.62Q172.77-280 210-280Zm90 60h-90q-62.15 0-106.08-43.92Q60-307.85 60-370v-220q0-62.15 43.92-106.08Q147.85-740 210-740h540q62.15 0 106.08 43.92Q900-652.15 900-590v220q0 62.15-43.92 106.08Q812.15-220 750-220h-90q0 14.69-10.35 25.04-10.34 10.34-25.04 10.34H335.39q-14.7 0-25.04-10.34Q300-205.31 300-220Zm180-260Z"></path> </svg> <span>BsTv</span> </div> <div style="display:flex;gap:10px;"> <div class="mainoptions"> <button class="rotate-btn" id="rotate-btn" title="Rotate"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M13.98,2.17L15.9,4.1q0.28,0.28 0.28,0.7T15.9,5.5q-0.28,0.27-0.7,0.27T14.5,5.5L10.25,1.25q-0.3-0.3-0.16-0.7t0.56-0.47Q11,0.02 11.33,0.01T12,0q2.48,0 4.66,0.94t3.82,2.57t2.57,3.82T24,12q0,0.42-0.29,0.71T23,13t-0.71-0.29Q22,12.43 22,12q0-1.78-0.6-3.4q-0.6-1.63-1.66-2.92T17.2,3.46q-1.47-0.91-3.22-1.29ZM10.03,21.83L8.1,19.9q-0.27-0.27-0.27-0.7T8.1,18.5t0.7-0.27T9.5,18.5l4.25,4.25q0.3,0.3 0.16,0.71q-0.14,0.41-0.56,0.46Q13,23.98 12.68,23.99T12,24q-2.47,0-4.66-0.94T3.51,20.49T0.94,16.66T0,12q0-0.43 0.29-0.71T1,11q0.43,0 0.71,0.29T2,12q0,1.77 0.6,3.4q0.6,1.62 1.66,2.92T6.8,20.54t3.22,1.29ZM9.33,10.1q0.32,0 0.54-0.22t0.21-0.53q0-0.33-0.21-0.54T9.33,8.6q-0.3,0-0.53,0.21Q8.58,9.02 8.58,9.35q0,0.3 0.22,0.53T9.33,10.1Zm3.08,9.35L4.55,11.6q-0.26-0.28-0.41-0.63T4,10.25T4.14,9.52T4.55,8.9L8.89,4.55Q9.17,4.27 9.52,4.14T10.25,4t0.73,0.14T11.6,4.55l7.85,7.85q0.28,0.28 0.41,0.63Q20,13.38 20,13.75t-0.14,0.72T19.45,15.1l-4.34,4.35q-0.28,0.28-0.63,0.41T13.76,20t-0.73-0.14T12.4,19.45Z"/></svg> </button> <button class="fullscreen-btn" id="fullscreen-btn" title="Fullscreen"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M5,19H7q0.43,0 0.71,0.29T8,20T7.71,20.71T7,21H4q-0.42,0-0.71-0.29Q3,20.43 3,20V17q0-0.43 0.29-0.71T4,16t0.71,0.29T5,17v2Zm14,0V17q0-0.43 0.29-0.71T20,16q0.43,0 0.71,0.29T21,17v3q0,0.43-0.29,0.71T20,21H17q-0.43,0-0.71-0.29Q16,20.43 16,20t0.29-0.71T17,19h2ZM5,5V7Q5,7.43 4.71,7.71T4,8T3.29,7.71Q3,7.43 3,7V4Q3,3.57 3.29,3.29T4,3H7Q7.43,3 7.71,3.29T8,4Q8,4.42 7.71,4.71T7,5H5ZM19,5H17q-0.43,0-0.71-0.29T16,4q0-0.43 0.29-0.71T17,3h3q0.43,0 0.71,0.29T21,4V7q0,0.43-0.29,0.71T20,8T19.29,7.71Q19,7.43 19,7V5Z"/></svg> </button> </div> <button class="cinema-btn" id="cinema-btn" type="button" aria-label="Hide options" title="Hide options"> <svg class="hide-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,13.4L7.1,18.3q-0.28,0.27-0.7,0.27T5.7,18.3q-0.27-0.28-0.27-0.7T5.7,16.9L10.6,12L5.7,7.1Q5.43,6.82 5.43,6.4T5.7,5.7T6.4,5.43T7.1,5.7L12,10.6l4.9-4.9q0.27-0.27 0.7-0.27T18.3,5.7t0.27,0.7T18.3,7.1L13.4,12l4.9,4.9q0.27,0.28 0.27,0.7q0,0.42-0.27,0.7t-0.7,0.27T16.9,18.3L12,13.4Z"/></svg> </button> </div> </div> <!-- Playback Controls --> <div class="controls" id="controls"> <button class="control-btn" id="rewind"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M19.95,16.98l-6.2-4.15q-0.22-0.15-0.34-0.36T13.3,12t0.11-0.46t0.34-0.36l6.2-4.15q0.13-0.1 0.27-0.13q0.15-0.02 0.27-0.02q0.4,0 0.7,0.27q0.3,0.28 0.3,0.73v8.25q0,0.45-0.3,0.73t-0.7,0.27q-0.13,0-0.27-0.02t-0.27-0.13Zm-10,0l-6.2-4.15q-0.22-0.15-0.34-0.36T3.3,12t0.11-0.46t0.34-0.36l6.2-4.15q0.13-0.1 0.28-0.13q0.15-0.02 0.27-0.02q0.4,0 0.7,0.27q0.3,0.28 0.3,0.73v8.25q0,0.45-0.3,0.73t-0.7,0.27q-0.13,0-0.27-0.02T9.95,16.98Z"/></svg> </button> <button class="control-btn" id="play-pause" title="Play"> <svg viewBox="0 -960 960 960"> <path d="M340-302.23v-355.54q0-15.84 10.85-26 10.84-10.15 25.31-10.15 4.61 0 9.53 1.31 4.93 1.3 9.54 3.92l279.84 178.15q8.24 5.62 12.35 13.46 4.12 7.85 4.12 17.08 0 9.23-4.12 17.08-4.11 7.84-12.35 13.46L395.23-271.31q-4.61 2.62-9.54 3.92-4.92 1.31-9.53 1.31-14.47 0-25.31-10.15-10.85-10.16-10.85-26Z"></path> </svg></button> <button class="control-btn" id="forward"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M2.5,16.13V7.88q0-0.45 0.3-0.73Q3.1,6.88 3.5,6.88q0.13,0 0.28,0.02Q3.93,6.93 4.05,7.02l6.2,4.15q0.23,0.15 0.34,0.36T10.7,12t-0.11,0.46q-0.11,0.21-0.34,0.36l-6.2,4.15q-0.12,0.1-0.27,0.13T3.5,17.13q-0.4,0-0.7-0.27T2.5,16.13Zm10,0V7.88q0-0.45 0.3-0.73q0.3-0.27 0.7-0.27q0.13,0 0.28,0.02q0.15,0.03 0.28,0.13l6.2,4.15q0.23,0.15 0.34,0.36T20.7,12t-0.11,0.46q-0.11,0.21-0.34,0.36l-6.2,4.15q-0.13,0.1-0.28,0.13T13.5,17.13q-0.4,0-0.7-0.27t-0.3-0.73Z"/></svg> </button> <div class="progress-wrapper" id="progress-wrapper"> <div class="progress-container" id="progress-container"> <div id="progress"></div> </div> </div> <div class="time" id="time">0:00 / 0:00</div> <button class="control-btn" id="repeat-btn" type="button" aria-label="Repeat off" title="Repeat off"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6,12.05q0,0.4 0.05,0.79Q6.1,13.23 6.23,13.6q0.13,0.42-0.03,0.81T5.68,14.98q-0.4,0.2-0.79,0.04T4.38,14.43q-0.2-0.57-0.29-1.17T4,12.05Q4,8.7 6.33,6.35T12,4h0.18l-0.9-0.9Q11,2.82 11,2.4t0.28-0.7q0.28-0.28 0.7-0.28t0.7,0.28l2.6,2.6q0.3,0.3 0.3,0.7t-0.3,0.7l-2.6,2.6q-0.28,0.28-0.7,0.28T11.28,8.3T11,7.6q0-0.42 0.28-0.7L12.18,6H12Q9.5,6 7.75,7.76T6,12.05Zm12-0.1q0-0.4-0.05-0.79q-0.05-0.39-0.17-0.76Q17.65,9.98 17.8,9.59t0.52-0.56q0.4-0.2 0.79-0.04t0.51,0.59q0.2,0.57 0.29,1.18T20,11.95q0,3.35-2.32,5.7T12,20H11.83l0.9,0.9Q13,21.18 13,21.6t-0.27,0.7t-0.7,0.27t-0.7-0.27l-2.6-2.6q-0.3-0.3-0.3-0.7t0.3-0.7l2.6-2.6q0.28-0.28 0.7-0.28t0.7,0.28T13,16.4q0,0.43-0.27,0.7L11.83,18H12q2.5,0 4.25-1.76T18,11.95Z"/></svg> </button> <div class="volume-group"> <button class="control-btn" id="volume-btn" title="Mute"> <svg viewBox="0 0 24 24"> <path d="M20.8,4.293A1,1,0,0,0,19.39,5.707a8.911,8.911,0,0,1,0,12.586A1,1,0,1,0,20.8,19.707,10.911,10.911,0,0,0,20.8,4.293Z"></path> <path d="M18.093,7.293a1,1,0,1,0-1.414,1.414,4.664,4.664,0,0,1,0,6.586,1,1,0,1,0,1.414,1.414A6.665,6.665,0,0,0,18.093,7.293Z"></path> <path d="M13.819.207A12.055,12.055,0,0,0,6.268,5H5a5.006,5.006,0,0,0-5,5v4a5.006,5.006,0,0,0,5,5H6.269a12.051,12.051,0,0,0,7.55,4.793A1,1,0,0,0,15,22.81V1.19A1,1,0,0,0,13.819.207Z"></path> </svg> </button> <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8"> </div> </div> <!-- Settings --> <div class="settings" id="settings-panel"> <h2 style="text-align:left;display:flex;justify-content:flex-start;align-items:center;gap:5px;"> <svg style="width:35px;height:35px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#e3e3e3"> <path d="M210-280h540q37.23 0 63.62-26.38Q840-332.77 840-370v-220q0-37.23-26.38-63.62Q787.23-680 750-680H210q-37.23 0-63.62 26.38Q120-627.23 120-590v220q0 37.23 26.38 63.62Q172.77-280 210-280Zm90 60h-90q-62.15 0-106.08-43.92Q60-307.85 60-370v-220q0-62.15 43.92-106.08Q147.85-740 210-740h540q62.15 0 106.08 43.92Q900-652.15 900-590v220q0 62.15-43.92 106.08Q812.15-220 750-220h-90q0 14.69-10.35 25.04-10.34 10.34-25.04 10.34H335.39q-14.7 0-25.04-10.34Q300-205.31 300-220Z"></path> </svg> BsTv </h2> <div style="margin-top:0px"> <label>Video</label> <input type="file" id="video-upload" accept="video/*" style="width:100%;padding:10px 12px;border-radius:35px; box-shadow:inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background:rgb(255 255 255 / 10%); backdrop-filter:blur(8px);font-weight:200;"> </div> <div style="margin-top:15px"> <label> Blur <span id="blur-value">18</span>px </label> <input type="range" id="blur-slider" min="0" max="40" value="18" style="width:100%"> </div> <div style="margin-top:15px"> <label> Background <span id="opacity-value">0.75</span> </label> <input type="range" id="opacity-slider" min="0.1" max="1" step="0.01" value="0.75" style="width:100%"> </div> <!-- NEW: Video Curve --> <div style="margin-top:15px"> <label> Curve <span id="curve-value">130</span>px </label> <input type="range" id="curve-slider" min="0" max="200" value="144" step="1" style="width:100%"> </div> <!-- NEW: Video Width --> <div style="margin-top:15px"> <label> Width <span id="video-width-value">55</span>% </label> <input type="range" id="video-width-slider" min="30" max="100" value="55" step="1" style="width:100%"> </div> </div> </div> </div>
+<script>
 
-        // Repeat / loop playback
-        repeatBtn.addEventListener('click', () => {
-            mainVideo.loop = !mainVideo.loop;
-            repeatBtn.classList.toggle('active', mainVideo.loop);
-            repeatBtn.setAttribute('aria-label', mainVideo.loop ? 'Repeat on' : 'Repeat off');
-            repeatBtn.title = mainVideo.loop ? 'Repeat on' : 'Repeat off';
-        });
-        
-        // Playback
-        playPauseBtn.addEventListener('click', () => {
-            if (mainVideo.paused) {
-                mainVideo.play();
-                bgVideo.play();
-                playPauseBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M620-220q-24.54 0-42.27-17.73Q560-255.46 560-280v-400q0-24.54 17.73-42.27Q595.46-740 620-740h30q24.54 0 42.27 17.73Q710-704.54 710-680v400q0 24.54-17.73 42.27Q674.54-220 650-220h-30Zm-310 0q-24.54 0-42.27-17.73Q250-255.46 250-280v-400q0-24.54 17.73-42.27Q285.46-740 310-740h30q24.54 0 42.27 17.73Q400-704.54 400-680v400q0 24.54-17.73 42.27Q364.54-220 340-220h-30Z"/></svg>`;
-            } else {
-                mainVideo.pause();
-                bgVideo.pause();
-                playPauseBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M340-302.23v-355.54q0-15.84 10.85-26 10.84-10.15 25.31-10.15 4.61 0 9.53 1.31 4.93 1.3 9.54 3.92l279.84 178.15q8.24 5.62 12.35 13.46 4.12 7.85 4.12 17.08 0 9.23-4.12 17.08-4.11 7.84-12.35 13.46L395.23-271.31q-4.61 2.62-9.54 3.92-4.92 1.31-9.53 1.31-14.47 0-25.31-10.15-10.85-10.16-10.85-26Z"/></svg>`;
-            }
-        });
-        
-        document.getElementById('forward').addEventListener('click', () => mainVideo.currentTime += 10);
-        document.getElementById('rewind').addEventListener('click', () => mainVideo.currentTime -= 10);
-        
-        progressContainer.addEventListener('click', (e) => {
-            const rect = progressContainer.getBoundingClientRect();
-            mainVideo.currentTime = ((e.clientX - rect.left) / rect.width) * mainVideo.duration;
-        });
-        
-        // Volume
-        const volumeSVG = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" id="Filled" viewBox="0 0 24 24" width="512" height="512"><path d="M20.8,4.293A1,1,0,0,0,19.39,5.707a8.911,8.911,0,0,1,0,12.586A1,1,0,1,0,20.8,19.707,10.911,10.911,0,0,0,20.8,4.293Z"/><path d="M18.093,7.293a1,1,0,1,0-1.414,1.414,4.664,4.664,0,0,1,0,6.586,1,1,0,1,0,1.414,1.414A6.665,6.665,0,0,0,18.093,7.293Z"/><path d="M13.819.207A12.055,12.055,0,0,0,6.268,5H5a5.006,5.006,0,0,0-5,5v4a5.006,5.006,0,0,0,5,5H6.269a12.051,12.051,0,0,0,7.55,4.793A1,1,0,0,0,15,22.81V1.19A1,1,0,0,0,13.819.207Z"/></svg>
+const mainVideo = document.getElementById('main-video');
+const bgVideo = document.getElementById('bg-video');
+const container = document.getElementById('main-container');
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('gesturestart', e => e.preventDefault());
+
+const playPauseBtn = document.getElementById('play-pause');
+const progressContainer = document.getElementById('progress-container');
+const progressBar = document.getElementById('progress');
+const timeDisplay = document.getElementById('time');
+const volumeSlider = document.getElementById('volume-slider');
+const volumeBtn = document.getElementById('volume-btn');
+const cinemaBtn = document.getElementById('cinema-btn');
+const fullscreenBtn = document.getElementById('fullscreen-btn');
+const rotateBtn = document.getElementById('rotate-btn');
+const repeatBtn = document.getElementById('repeat-btn');
+
+let isCinemaMode = false;
+let isRotated = false;
+let previousVolume = 0.8;
+let currentVideoURL = null;
+
+const playSVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M16,19q-0.82,0-1.41-0.59T14,17V7q0-0.82 0.59-1.41T16,5t1.41,0.59Q18,6.18 18,7V17q0,0.82-0.59,1.41T16,19ZM8,19q-0.82,0-1.41-0.59T6,17V7Q6,6.18 6.59,5.59T8,5Q8.83,5 9.41,5.59Q10,6.18 10,7V17q0,0.82-0.59,1.41Q8.83,19 8,19Z"/></svg>
 `;
-        const muteSVG = `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" data-name="Layer 1" viewBox="0 0 24 24" width="512" height="512"><path d="m14.004,23.814c-.061,0-.121-.005-.181-.017-2.999-.551-5.752-2.299-7.554-4.794h-1.271C2.241,19.003-.002,16.76-.002,14.003v-4.005C-.002,7.241,2.241,4.998,4.998,4.998h1.271C8.068,2.505,10.821.758,13.822.204c.294-.052.594.025.821.215.229.19.36.472.36.769v21.627c0,.297-.132.579-.36.769-.181.151-.407.231-.64.231Z"/></svg>`;
-        
-        volumeSlider.addEventListener('input', () => {
-            const vol = parseFloat(volumeSlider.value);
-            mainVideo.volume = vol;
-            volumeBtn.innerHTML = (vol > 0) ? volumeSVG : muteSVG;
-        });
-        
-        volumeBtn.addEventListener('click', () => {
-            if (mainVideo.volume > 0) {
-                mainVideo.volume = 0;
-                volumeSlider.value = 0;
-                volumeBtn.innerHTML = muteSVG;
-            } else {
-                mainVideo.volume = 0.8;
-                volumeSlider.value = 0.8;
-                volumeBtn.innerHTML = volumeSVG;
-            }
-        });
-        
-        // Video Upload
-        document.getElementById('video-upload').addEventListener('change', e => {
-            const file = e.target.files[0];
-            if (file) {
-                const url = URL.createObjectURL(file);
-                mainVideo.src = url;
-                bgVideo.src = url;
-                mainVideo.play().catch(() => {});
-                bgVideo.play().catch(() => {});
-                playPauseBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M620-220q-24.54 0-42.27-17.73Q560-255.46 560-280v-400q0-24.54 17.73-42.27Q595.46-740 620-740h30q24.54 0 42.27 17.73Q710-704.54 710-680v400q0 24.54-17.73 42.27Q674.54-220 650-220h-30Zm-310 0q-24.54 0-42.27-17.73Q250-255.46 250-280v-400q0-24.54 17.73-42.27Q285.46-740 310-740h30q24.54 0 42.27 17.73Q400-704.54 400-680v400q0 24.54-17.73 42.27Q364.54-220 340-220h-30Z"/></svg>`;
-            }
-        });
-        
-        // Background Controls
-        document.getElementById('blur-slider').addEventListener('input', e => {
-            const val = e.target.value;
-            document.getElementById('blur-value').textContent = val;
-            bgVideo.style.filter = `blur(${val}px) saturate(1.4)`;
-        });
-        
-        document.getElementById('opacity-slider').addEventListener('input', e => {
-            const val = e.target.value;
-            document.getElementById('opacity-value').textContent = val;
-            bgVideo.style.opacity = val;
-        });
-        
-        // Sync playback
-        mainVideo.addEventListener('play', () => bgVideo.play());
-        mainVideo.addEventListener('pause', () => bgVideo.pause());
-        mainVideo.addEventListener('seeked', () => bgVideo.currentTime = mainVideo.currentTime);
-        
-        // Video Events
-        mainVideo.addEventListener('timeupdate', updateProgress);
-        mainVideo.addEventListener('loadedmetadata', updateProgress);
-        mainVideo.addEventListener('ended', () => {
-            playPauseBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M340-302.23v-355.54q0-15.84 10.85-26 10.84-10.15 25.31-10.15 4.61 0 9.53 1.31 4.93 1.3 9.54 3.92l279.84 178.15q8.24 5.62 12.35 13.46 4.12 7.85 4.12 17.08 0 9.23-4.12 17.08-4.11 7.84-12.35 13.46L395.23-271.31q-4.61 2.62-9.54 3.92-4.92 1.31-9.53 1.31-14.47 0-25.31-10.15-10.85-10.16-10.85-26Z"/></svg>`;
-            bgVideo.pause();
-        });
-        
-        // Fullscreen
-        function toggleFullscreen() {
-            if (!document.fullscreenElement) {
-                container.requestFullscreen().catch(err => {
-                    console.log(`Error attempting to enable full-screen: ${err.message}`);
-                });
-                fullscreenBtn.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M212.31-140Q182-140 161-161q-21-21-21-51.31V-330q0-12.77 8.62-21.38Q157.23-360 170-360t21.38 8.62Q200-342.77 200-330v117.69q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85H330q12.77 0 21.38 8.62Q360-182.77 360-170t-8.62 21.38Q342.77-140 330-140H212.31Zm535.38 0H630q-12.77 0-21.38-8.62Q600-157.23 600-170t8.62-21.38Q617.23-200 630-200h117.69q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46V-330q0-12.77 8.62-21.38Q777.23-360 790-360t21.38 8.62Q820-342.77 820-330v117.69Q820-182 799-161q-21 21-51.31 21ZM140-630v-117.69Q140-778 161-799q21-21 51.31-21H330q12.77 0 21.38 8.62Q360-802.77 360-790t-8.62 21.38Q342.77-760 330-760H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46V-630q0 12.77-8.62 21.38Q182.77-600 170-600t-21.38-8.62Q140-617.23 140-630Zm620 0v-117.69q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H630q-12.77 0-21.38-8.62Q600-777.23 600-790t8.62-21.38Q617.23-820 630-820h117.69Q778-820 799-799q21 21 21 51.31V-630q0 12.77-8.62 21.38Q802.77-600 790-600t-21.38-8.62Q760-617.23 760-630Z"/></svg>`;
-            } else {
-                document.exitFullscreen();
-                fullscreenBtn.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20" fill="#fff"><path d="M200-200v-160h80v80h80v80H200Zm400 0v-80h80v-80h80v160H600ZM200-600v-160h160v80h-80v80H200Zm480 0v-80h-80v-80h160v160h-80Z"/></svg>
-                `;
+
+const pauseSVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M8,17.18V6.82Q8,6.4 8.3,6.11Q8.6,5.82 9,5.82q0.13,0 0.26,0.04T9.53,5.97l8.15,5.18q0.23,0.15 0.34,0.38q0.11,0.23 0.11,0.48t-0.11,0.47t-0.34,0.38L9.53,18.02Q9.4,18.1 9.26,18.14Q9.13,18.18 9,18.18q-0.4,0-0.7-0.29T8,17.18Z"/></svg>`;
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const min = Math.floor(seconds / 60);
+    const sec = Math.floor(seconds % 60);
+
+    return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+}
+
+function updateProgress() {
+    if (!mainVideo.duration) return;
+
+    const percent = (mainVideo.currentTime / mainVideo.duration) * 100;
+
+    progressBar.style.width = `${percent}%`;
+
+    timeDisplay.textContent =
+        `${formatTime(mainVideo.currentTime)} / ${formatTime(mainVideo.duration)}`;
+}
+
+function updatePlayButton() {
+    playPauseBtn.innerHTML = mainVideo.paused ? playSVG : pauseSVG;
+    playPauseBtn.title = mainVideo.paused ? 'Play' : 'Pause';
+}
+
+// Cinema Mode
+
+const hideCinemaIcon = `
+<svg class="hide-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,13.4L7.1,18.3q-0.28,0.27-0.7,0.27T5.7,18.3q-0.27-0.28-0.27-0.7T5.7,16.9L10.6,12L5.7,7.1Q5.43,6.82 5.43,6.4T5.7,5.7T6.4,5.43T7.1,5.7L12,10.6l4.9-4.9q0.27-0.27 0.7-0.27T18.3,5.7t0.27,0.7T18.3,7.1L13.4,12l4.9,4.9q0.27,0.28 0.27,0.7q0,0.42-0.27,0.7t-0.7,0.27T16.9,18.3L12,13.4Z"/></svg>
+`;
+
+const showCinemaIcon = `
+<svg class="show-icon" <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M4,18q-0.42,0-0.71-0.29Q3,17.43 3,17t0.29-0.71T4,16H15q0.43,0 0.71,0.29T16,17t-0.29,0.71T15,18H4Zm14.9-1.7l-3.6-3.6Q15,12.4 15,12t0.3-0.7l3.6-3.6q0.27-0.27 0.7-0.27T20.3,7.7t0.28,0.7T20.3,9.1L17.4,12l2.9,2.9q0.28,0.27 0.28,0.7T20.3,16.3q-0.27,0.27-0.7,0.27T18.9,16.3ZM4,13q-0.42,0-0.71-0.29Q3,12.43 3,12t0.29-0.71T4,11h8q0.43,0 0.71,0.29T13,12t-0.29,0.71T12,13H4ZM4,8Q3.58,8 3.29,7.71Q3,7.43 3,7T3.29,6.29T4,6H15q0.43,0 0.71,0.29T16,7T15.71,7.71T15,8H4Z"/></svg>
+`;
+
+function updateCinemaButton() {
+    cinemaBtn.innerHTML = isCinemaMode ? showCinemaIcon : hideCinemaIcon;
+
+    cinemaBtn.setAttribute(
+        'aria-label',
+        isCinemaMode ? 'Show options' : 'Hide options'
+    );
+
+    cinemaBtn.title = isCinemaMode ? 'Show options' : 'Hide options';
+}
+
+cinemaBtn.addEventListener('click', () => {
+    isCinemaMode = !isCinemaMode;
+
+    container.classList.toggle('ui-hidden', isCinemaMode);
+
+    updateCinemaButton();
+});
+
+updateCinemaButton();
+
+// Repeat / Loop
+
+repeatBtn.addEventListener('click', () => {
+    mainVideo.loop = !mainVideo.loop;
+
+    repeatBtn.classList.toggle('active', mainVideo.loop);
+
+    repeatBtn.setAttribute(
+        'aria-label',
+        mainVideo.loop ? 'Repeat on' : 'Repeat off'
+    );
+
+    repeatBtn.title = mainVideo.loop ? 'Repeat on' : 'Repeat off';
+});
+
+// Playback
+
+playPauseBtn.addEventListener('click', () => {
+    if (mainVideo.paused) {
+        mainVideo.play().catch(() => {});
+    } else {
+        mainVideo.pause();
+    }
+});
+
+mainVideo.addEventListener('play', updatePlayButton);
+mainVideo.addEventListener('pause', updatePlayButton);
+
+document.getElementById('forward').addEventListener('click', () => {
+    if (Number.isFinite(mainVideo.duration)) {
+        mainVideo.currentTime = Math.min(
+            mainVideo.duration,
+            mainVideo.currentTime + 10
+        );
+    }
+});
+
+document.getElementById('rewind').addEventListener('click', () => {
+    mainVideo.currentTime = Math.max(0, mainVideo.currentTime - 10);
+});
+
+// Progress
+
+progressContainer.addEventListener('click', e => {
+    if (!Number.isFinite(mainVideo.duration)) return;
+
+    const rect = progressContainer.getBoundingClientRect();
+
+    const percentage = Math.max(
+        0,
+        Math.min(1, (e.clientX - rect.left) / rect.width)
+    );
+
+    mainVideo.currentTime = percentage * mainVideo.duration;
+});
+
+// Volume
+
+const volumeSVG = `
+<svg viewBox="0 0 24 24">
+<path d="M20.8,4.293A1,1,0,0,0,19.39,5.707a8.911,8.911,0,0,1,0,12.586A1,1,0,1,0,20.8,19.707,10.911,10.911,0,0,0,20.8,4.293Z"/>
+<path d="M18.093,7.293a1,1,0,1,0-1.414,1.414,4.664,4.664,0,0,1,0,6.586,1,1,0,1,0,1.414,1.414A6.665,6.665,0,0,0,18.093,7.293Z"/>
+<path d="M13.819.207A12.055,12.055,0,0,0,6.268,5H5a5.006,5.006,0,0,0-5,5v4a5.006,5.006,0,0,0,5,5H6.269a12.051,12.051,0,0,0,7.55,4.793A1,1,0,0,0,15,22.81V1.19A1,1,0,0,0,13.819.207Z"/>
+</svg>`;
+
+const muteSVG = `
+<svg viewBox="0 0 24 24">
+<path d="M14.004,23.814c-.061,0-.121-.005-.181-.017-2.999-.551-5.752-2.299-7.554-4.794h-1.271C2.241,19.003-.002,16.76-.002,14.003v-4.005C-.002,7.241,2.241,4.998,4.998,4.998h1.271C8.068,2.505,10.821,.758,13.822,.204c.294-.052.594.025.821.215.229.19.36.472.36.769v21.627c0,.297-.132.579-.36.769-.181.151-.407.231-.64.231Z"/>
+</svg>`;
+
+volumeSlider.addEventListener('input', () => {
+    const vol = parseFloat(volumeSlider.value);
+
+    mainVideo.volume = vol;
+
+    if (vol > 0) previousVolume = vol;
+
+    volumeBtn.innerHTML = vol > 0 ? volumeSVG : muteSVG;
+    volumeBtn.title = vol > 0 ? 'Mute' : 'Unmute';
+});
+
+volumeBtn.addEventListener('click', () => {
+    if (mainVideo.volume > 0) {
+        previousVolume = mainVideo.volume;
+
+        mainVideo.volume = 0;
+        volumeSlider.value = 0;
+
+        volumeBtn.innerHTML = muteSVG;
+        volumeBtn.title = 'Unmute';
+
+    } else {
+        mainVideo.volume = previousVolume || 0.8;
+        volumeSlider.value = mainVideo.volume;
+
+        volumeBtn.innerHTML = volumeSVG;
+        volumeBtn.title = 'Mute';
+    }
+});
+
+// Video Upload
+
+document.getElementById('video-upload').addEventListener('change', e => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (currentVideoURL) {
+        URL.revokeObjectURL(currentVideoURL);
+    }
+
+    currentVideoURL = URL.createObjectURL(file);
+
+    mainVideo.src = currentVideoURL;
+    bgVideo.src = currentVideoURL;
+
+    mainVideo.load();
+    bgVideo.load();
+
+    mainVideo.play().catch(() => {});
+    bgVideo.play().catch(() => {});
+
+    updatePlayButton();
+});
+
+// Background Blur
+
+document.getElementById('blur-slider').addEventListener('input', e => {
+    const val = e.target.value;
+
+    document.getElementById('blur-value').textContent = val;
+
+    bgVideo.style.filter = `blur(${val}px) saturate(1.4)`;
+});
+
+// Background Opacity
+
+document.getElementById('opacity-slider').addEventListener('input', e => {
+    const val = e.target.value;
+
+    document.getElementById('opacity-value').textContent = val;
+
+    bgVideo.style.opacity = val;
+});
+
+// NEW: Video Curve
+
+const curveSlider = document.getElementById('curve-slider');
+const curveValue = document.getElementById('curve-value');
+
+curveSlider.addEventListener('input', () => {
+    const value = Number(curveSlider.value);
+
+    curveValue.textContent = value;
+
+    mainVideo.style.setProperty(
+        '--video-radius',
+        `${value}px`
+    );
+});
+
+// NEW: Video Width
+
+const videoWidthSlider = document.getElementById('video-width-slider');
+const videoWidthValue = document.getElementById('video-width-value');
+
+videoWidthSlider.addEventListener('input', () => {
+    const value = Number(videoWidthSlider.value);
+
+    videoWidthValue.textContent = value;
+    mainVideo.style.setProperty(
+        '--video-scale',
+        value / 100
+    );
+});
+
+// Sync Background Playback
+
+mainVideo.addEventListener('play', () => {
+    bgVideo.play().catch(() => {});
+});
+
+mainVideo.addEventListener('pause', () => {
+    bgVideo.pause();
+});
+
+mainVideo.addEventListener('seeked', () => {
+    if (Number.isFinite(mainVideo.currentTime) &&
+        Number.isFinite(bgVideo.duration)) {
+
+        try {
+            bgVideo.currentTime = mainVideo.currentTime;
+        } catch (error) {}
+    }
+});
+
+// Video Events
+
+mainVideo.addEventListener('timeupdate', updateProgress);
+mainVideo.addEventListener('loadedmetadata', updateProgress);
+
+mainVideo.addEventListener('ended', () => {
+    updatePlayButton();
+    bgVideo.pause();
+});
+
+// Fullscreen
+
+async function enterFullscreen() {
+    if (document.fullscreenElement) return true;
+
+    try {
+        const request = container.requestFullscreen ||
+                        container.webkitRequestFullscreen;
+        if (!request) return false;
+        await request.call(container);
+        return true;
+    } catch (err) {
+        console.warn('Fullscreen unavailable:', err);
+        return false;
+    }
+}
+
+function toggleFullscreen() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } else {
+        enterFullscreen();
+    }
+}
+
+fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+function updateFullscreenButton() {
+    if (document.fullscreenElement) {
+        fullscreenBtn.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M10,15.4L4.1,21.3q-0.28,0.27-0.7,0.27T2.7,21.3T2.43,20.6T2.7,19.9L8.6,14H5q-0.42,0-0.71-0.29Q4,13.43 4,13t0.29-0.71T5,12h6q0.43,0 0.71,0.29T12,13v6q0,0.43-0.29,0.71T11,20t-0.71-0.29Q10,19.43 10,19V15.4ZM15.4,10H19q0.43,0 0.71,0.29T20,11t-0.29,0.71T19,12H13q-0.42,0-0.71-0.29Q12,11.43 12,11V5q0-0.43 0.29-0.71T13,4t0.71,0.29T14,5V8.6l5.9-5.9q0.27-0.28 0.7-0.28T21.3,2.7q0.28,0.27 0.28,0.7T21.3,4.1L15.4,10Z"/></svg>`;
+    } else {
+        fullscreenBtn.innerHTML = `
+       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M4,21q-0.42,0-0.71-0.29Q3,20.43 3,20V14q0-0.43 0.29-0.71T4,13t0.71,0.29T5,14v3.6L17.6,5H14q-0.42,0-0.71-0.29T13,4q0-0.43 0.29-0.71T14,3h6q0.43,0 0.71,0.29T21,4v6q0,0.42-0.29,0.71T20,11t-0.71-0.29Q19,10.43 19,10V6.4L6.4,19H10q0.43,0 0.71,0.29T11,20t-0.29,0.71T10,21H4Z"/></svg>`;
+    }
+}
+
+function handleFullscreenChange() {
+    const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    updateFullscreenButton();
+
+    // Rotation is deliberately cleared when leaving fullscreen.
+    if (!active) {
+        isRotated = false;
+        mainVideo.classList.remove('rotated');
+        bgVideo.classList.remove('rotated');
+        rotateBtn.style.background = 'transparent';
+        try {
+            if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+        } catch (err) {}
+    }
+}
+document.addEventListener('fullscreenchange', handleFullscreenChange);
+document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+
+// Rotate Video
+
+rotateBtn.addEventListener('click', async () => {
+    // Never rotate the player in its normal embedded/mobile layout.
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        const entered = await enterFullscreen();
+        if (!entered) return;
+    }
+
+    isRotated = !isRotated;
+    mainVideo.classList.toggle('rotated', isRotated);
+    bgVideo.classList.toggle('rotated', isRotated);
+
+    // Lock device orientation where supported; CSS rotation remains the fallback.
+    try {
+        if (screen.orientation) {
+            if (isRotated && screen.orientation.lock) {
+                await screen.orientation.lock('landscape');
+            } else if (!isRotated && screen.orientation.unlock) {
+                screen.orientation.unlock();
             }
         }
-        
-        fullscreenBtn.addEventListener('click', toggleFullscreen);
-        
-        // Rotate Video (for mobile landscape feel)
-        rotateBtn.addEventListener('click', () => {
-            isRotated = !isRotated;
-            mainVideo.classList.toggle('rotated', isRotated);
-            
-            // Also rotate background for consistency
-            if (isRotated) {
-                bgVideo.style.transform = 'scale(1.08) rotate(90deg)';
-            } else {
-                bgVideo.style.transform = 'scale(1.08)';
-            }
-            
-            rotateBtn.style.background = isRotated ? 'rgba(255, 100, 100, 0.3)' : 'rgb(123 123 123 / 26%)';
-        });
-        
-        // Keyboard shortcuts
-        document.addEventListener('keydown', e => {
-            if (e.key === " " || e.code === "Space") { 
-                e.preventDefault(); 
-                playPauseBtn.click(); 
-            }
-            if (e.key === "ArrowRight") mainVideo.currentTime += 10;
-            if (e.key === "ArrowLeft") mainVideo.currentTime -= 10;
-            if (e.key.toLowerCase() === "c") cinemaBtn.click();
-            if (e.key.toLowerCase() === "f") toggleFullscreen();
-            if (e.key.toLowerCase() === "r") rotateBtn.click();
-        });
-        
-        // Mobile orientation hint
-        function showMobileHint() {
-            if (/Mobi|Android/i.test(navigator.userAgent)) {
-                const hint = document.createElement('div');
-                hint.style.position = 'fixed';
-                hint.style.bottom = '80px';
-                hint.style.left = '50%';
-                hint.style.transform = 'translateX(-50%)';
-                hint.style.background = 'rgba(0,0,0,0.7)';
-                hint.style.color = '#fff';
-                hint.style.padding = '8px 16px';
-                hint.style.borderRadius = '30px';
-                hint.style.fontSize = '13px';
-                hint.style.zIndex = '100';
-                hint.style.opacity = '0.9';
-                document.body.appendChild(hint);
-                
-                setTimeout(() => {
-                    hint.style.transition = 'opacity 0.6s';
-                    hint.style.opacity = '0';
-                    setTimeout(() => hint.remove(), 600);
-                }, 3500);
-            }
-        }
-        
-        // Initialize
-        window.addEventListener('load', () => {
-            showMobileHint();
-            
-            // Auto-play on load if possible
-            mainVideo.muted = false;
-        });
-        
-        // Handle fullscreen change
-        document.addEventListener('fullscreenchange', () => {
-            if (!document.fullscreenElement) {
-                fullscreenBtn.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M212.31-140Q182-140 161-161q-21-21-21-51.31V-330q0-12.77 8.62-21.38Q157.23-360 170-360t21.38 8.62Q200-342.77 200-330v117.69q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85H330q12.77 0 21.38 8.62Q360-182.77 360-170t-8.62 21.38Q342.77-140 330-140H212.31Zm535.38 0H630q-12.77 0-21.38-8.62Q600-157.23 600-170t8.62-21.38Q617.23-200 630-200h117.69q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46V-330q0-12.77 8.62-21.38Q777.23-360 790-360t21.38 8.62Q820-342.77 820-330v117.69Q820-182 799-161q-21 21-51.31 21ZM140-630v-117.69Q140-778 161-799q21-21 51.31-21H330q12.77 0 21.38 8.62Q360-802.77 360-790t-8.62 21.38Q342.77-760 330-760H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46V-630q0 12.77-8.62 21.38Q182.77-600 170-600t-21.38-8.62Q140-617.23 140-630Zm620 0v-117.69q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H630q-12.77 0-21.38-8.62Q600-777.23 600-790t8.62-21.38Q617.23-820 630-820h117.69Q778-820 799-799q21 21 21 51.31V-630q0 12.77-8.62 21.38Q802.77-600 790-600t-21.38-8.62Q760-617.23 760-630Z"/></svg>`;
-            }
-        });
-    </script>
+    } catch (err) {
+        // Some browsers do not permit orientation locking; CSS rotation still works.
+    }
+});
+
+// Keyboard Shortcuts
+
+document.addEventListener('keydown', e => {
+
+    if (
+        e.target.tagName === 'INPUT' ||
+        e.target.tagName === 'TEXTAREA'
+    ) return;
+
+    if (e.key === " " || e.code === "Space") {
+        e.preventDefault();
+        playPauseBtn.click();
+    }
+
+    if (e.key === "ArrowRight") {
+        mainVideo.currentTime = Math.min(
+            mainVideo.duration || Infinity,
+            mainVideo.currentTime + 10
+        );
+    }
+
+    if (e.key === "ArrowLeft") {
+        mainVideo.currentTime = Math.max(
+            0,
+            mainVideo.currentTime - 10
+        );
+    }
+
+    if (e.key.toLowerCase() === "c") cinemaBtn.click();
+    if (e.key.toLowerCase() === "f") toggleFullscreen();
+    if (e.key.toLowerCase() === "r") rotateBtn.click();
+});
+
+// Mobile layout is responsive; rotation is available only in fullscreen.
+
+// Initialize
+
+window.addEventListener('load', () => {
+    mainVideo.muted = false;
+    mainVideo.volume = 0.8;
+
+    updatePlayButton();
+    updateFullscreenButton();
+});
+
+// Clean up uploaded video URL
+
+window.addEventListener('beforeunload', () => {
+    if (currentVideoURL) {
+        URL.revokeObjectURL(currentVideoURL);
+    }
+});
+
+</script>
+
+
 
 </body></html>
