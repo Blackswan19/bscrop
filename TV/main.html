@@ -1,19 +1,20 @@
-<html lang="en"><head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> <title>BsTv</title> <link rel="icon" type="image/x-icon" href="https://i.ibb.co/27GXWVgg/BS.png"> <style> @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); :root { --glass: rgba(30, 30, 36, 0.78); --glass-light: rgba(255, 255, 255, 0.2); --video-radius: 130px; /* Width slider scales the complete video player uniformly. */ --video-scale: 0.75; } * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; } body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #000; color: white; overflow: hidden; height: 100vh; height: 100dvh; touch-action: manipulation; user-select: none; } .container { position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; } #bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) saturate(1.4); transform: scale(1.08); z-index: 1; opacity: 0.75; transition: all 0.4s ease; } /* Main Video */ #main-video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; width: 100%; height: 100%; max-width: 100%; max-height: 100%; /* Keep the original video proportions while scaling its full player area. */ object-fit: cover; border-radius: var(--video-radius); transform: translate(-50%, -50%) scale(var(--video-scale, 1)); transform-origin: center center; transition: transform 0.3s ease, border-radius 0.3s ease; } #main-video.rotated { transform: translate(-50%, -50%) rotate(90deg) scale(var(--video-scale, 1)); width: min(100vh, 100vw); height: min(100vw, 100vh); object-fit: cover; } .ui-overlay { position: absolute; inset: 0; z-index: 10; pointer-events: none; } .top-bar { position: absolute; top: 0; left: 0; right: 0; padding: 20px 10px; display: flex; justify-content: space-between; align-items: center; z-index: 30; transition: opacity 0.4s ease; } .header { font-size: 35px; font-weight: 700; background: transparent; -webkit-text-fill-color: transparent; display: flex; justify-content: center; align-items: center; gap: 5px; color: white; } .cinema-btn { border: 0; border-radius: 9999px; cursor: pointer; pointer-events: auto; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); height: 45px; width: 45px; display: flex; justify-content: center; align-items: center; } #repeat-btn.active { background: rgba(255,255,255,.22); color: white; } .fullscreen-btn, .rotate-btn { font-size: 15px; font-weight: 400; cursor: pointer; pointer-events: auto; display: flex; background-color: transparent; border: none; align-items: center; padding: 0; } .mainoptions { display: flex; justify-content: space-between; align-items: center; border-radius: 9999px; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); padding: 0px 10px; gap: 20px; } .controls { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); border-radius: 9999px; display: flex; align-items: center; max-width: 700px; width: 100%; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); font-weight: 200; pointer-events: auto; gap: 5px; height: 45px; padding: 0 3px; scrollbar-width: none; overflow: scroll; } .controls::-webkit-scrollbar { display: none; } svg { width: 28px; height: 28px; fill: white; } button#volume-btn svg { width: 23px; height: 23px; } .control-btn { background: transparent; border: none; color: white; font-size: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.25s ease; cursor: pointer; width: 40px; height: 40px; flex-shrink: 0; } .control-btn:hover { background: rgba(255,255,255,0.18); } .progress-wrapper { flex: 1; position: relative; height: 28px; display: flex; align-items: center; cursor: pointer; min-width: 40px; } input { appearance: unset; background: #ffffff5e; border-radius: 99px; } .progress-container { width: 100%; height: 5px; background: rgb(255 255 255 / 17%); border-radius: 9999px; position: relative; transition: height 0.2s ease; } .controls:hover .progress-container { height: 7px; } #progress { height: 100%; background: white; border-radius: 9999px; width: 0%; position: relative; } #progress::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; background: white; border-radius: 50%; opacity: 0; transition: all 0.2s ease; } .progress-wrapper:hover #progress::after { opacity: 1; } .time { font-size: 13.5px; font-weight: 500; min-width: 92px; text-align: center; white-space: nowrap; } .volume-group { display: flex; align-items: center; gap: 8px; } #volume-slider { width: 110px; accent-color: white; height: 3px; } input#opacity-slider, input#blur-slider, input#curve-slider, input#video-width-slider { width: 110px; accent-color: white; height: 4px; } .settings { position: absolute; top: 75px; right: 10px; width: 150px; max-height: calc(100vh - 145px); overflow-y: auto; border-radius: 15px; padding: 0 8px 15px 8px; z-index: 30; transition: all 0.4s ease; pointer-events: auto; box-shadow: inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(8px); text-align: center; line-height: 30px; scrollbar-width: none; } .settings::-webkit-scrollbar { display: none; } .ui-hidden .top-bar { opacity: 1; pointer-events: none; } .ui-hidden .top-bar > .header, .ui-hidden .top-bar .mainoptions { opacity: 0; pointer-events: none; } .ui-hidden .cinema-btn { opacity: 1; pointer-events: auto; } .ui-hidden .controls, .ui-hidden .settings { opacity: 0; pointer-events: none; } .ui-hidden #main-video { border-radius: var(--video-radius); } @media (max-width: 768px) { .controls { height: 45px; } .control-btn:hover, #repeat-btn.active { background: rgba(255, 255, 255, 0); } .settings { position: absolute; top: 75px; right: 10px; } .header { font-size: 28px; } #main-video { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover; } .progress-wrapper { display: none; } .time { min-width: 75px; font-size: 12px; } #volume-slider { width: 65px; } } /* Fullscreen always uses the complete screen; width adjustment remains for normal view. */ #main-container:fullscreen #main-video { --video-scale: 1 !important; border-radius: 0; } #main-container:fullscreen #bg-video { border-radius: 0; } /* Responsive layout and fullscreen-only rotation */ #main-container:fullscreen, #main-container:-webkit-full-screen { width: 100vw; height: 100vh; height: 100dvh; background: #000; } #main-container:fullscreen #main-video, #main-container:-webkit-full-screen #main-video { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; border-radius: 0; --video-scale: 1 !important; transform: translate(-50%, -50%); } #main-container:fullscreen #main-video.rotated, #main-container:-webkit-full-screen #main-video.rotated { width: 100dvh; height: 100vw; max-width: none; max-height: none; object-fit: contain; transform: translate(-50%, -50%) rotate(90deg); } #main-container:fullscreen #bg-video, #main-container:-webkit-full-screen #bg-video { width: 100%; height: 100%; border-radius: 0; } #main-container:fullscreen #bg-video.rotated, #main-container:-webkit-full-screen #bg-video.rotated { width: 100dvh; height: 100vw; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg) scale(1.08); } .rotate-btn:disabled { opacity: .4; cursor: not-allowed; } @media (max-width: 768px) { .top-bar { padding: max(12px, env(safe-area-inset-top)) 12px 10px; gap: 8px; } .header { font-size: 23px; gap: 2px; } .mainoptions { gap: 8px; padding: 0 7px; } .cinema-btn { width: 40px; height: 40px; } .controls { width: calc(100% - 20px); max-width: 560px; bottom: max(12px, env(safe-area-inset-bottom)); height: 48px; justify-content: space-between; gap: 2px; padding: 0 5px; overflow: hidden; } .control-btn { width: 35px; height: 35px;} .time { min-width: 70px; font-size: 11px; } .volume-group { gap: 2px; } .settings { top: calc(60px + env(safe-area-inset-top)); right: 10px; width: min(150px, calc(100vw - 20px)); max-height: calc(100dvh - 135px); padding: 8px 10px 14px; } .settings input[type="range"] { max-width: 100%; } #main-video { object-fit: contain; border-radius: min(var(--video-radius), 10vw); } #main-container:fullscreen .controls, #main-container:-webkit-full-screen .controls { width: calc(100% - 20px); } } @media (max-width: 380px) { .header { font-size: 20px; } .controls { gap: 0; } .control-btn { width: 30px; } .time {min-width: 100px; font-size: 15px;} #volume-slider { width: 36px; } #repeat-btn { display: none; } } </style> </head> <body> <div class="container" id="main-container"> <video id="bg-video" loop="" muted="" playsinline=""></video> <video id="main-video" playsinline=""></video> <div class="ui-overlay"> <!-- Top Bar --> <div class="top-bar" id="top-bar"> <div class="header"> <svg style="width:50px;height:50px;display:flex;justify-content:center;align-items:center;" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#e3e3e3"> <path d="M210-280h540q37.23 0 63.62-26.38Q840-332.77 840-370v-220q0-37.23-26.38-63.62Q787.23-680 750-680H210q-37.23 0-63.62 26.38Q120-627.23 120-590v220q0 37.23 26.38 63.62Q172.77-280 210-280Zm90 60h-90q-62.15 0-106.08-43.92Q60-307.85 60-370v-220q0-62.15 43.92-106.08Q147.85-740 210-740h540q62.15 0 106.08 43.92Q900-652.15 900-590v220q0 62.15-43.92 106.08Q812.15-220 750-220h-90q0 14.69-10.35 25.04-10.34 10.34-25.04 10.34H335.39q-14.7 0-25.04-10.34Q300-205.31 300-220Zm180-260Z"></path> </svg> <span>BsTv</span> </div> <div style="display:flex;gap:10px;"> <div class="mainoptions"> <button class="rotate-btn" id="rotate-btn" title="Rotate"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M13.98,2.17L15.9,4.1q0.28,0.28 0.28,0.7T15.9,5.5q-0.28,0.27-0.7,0.27T14.5,5.5L10.25,1.25q-0.3-0.3-0.16-0.7t0.56-0.47Q11,0.02 11.33,0.01T12,0q2.48,0 4.66,0.94t3.82,2.57t2.57,3.82T24,12q0,0.42-0.29,0.71T23,13t-0.71-0.29Q22,12.43 22,12q0-1.78-0.6-3.4q-0.6-1.63-1.66-2.92T17.2,3.46q-1.47-0.91-3.22-1.29ZM10.03,21.83L8.1,19.9q-0.27-0.27-0.27-0.7T8.1,18.5t0.7-0.27T9.5,18.5l4.25,4.25q0.3,0.3 0.16,0.71q-0.14,0.41-0.56,0.46Q13,23.98 12.68,23.99T12,24q-2.47,0-4.66-0.94T3.51,20.49T0.94,16.66T0,12q0-0.43 0.29-0.71T1,11q0.43,0 0.71,0.29T2,12q0,1.77 0.6,3.4q0.6,1.62 1.66,2.92T6.8,20.54t3.22,1.29ZM9.33,10.1q0.32,0 0.54-0.22t0.21-0.53q0-0.33-0.21-0.54T9.33,8.6q-0.3,0-0.53,0.21Q8.58,9.02 8.58,9.35q0,0.3 0.22,0.53T9.33,10.1Zm3.08,9.35L4.55,11.6q-0.26-0.28-0.41-0.63T4,10.25T4.14,9.52T4.55,8.9L8.89,4.55Q9.17,4.27 9.52,4.14T10.25,4t0.73,0.14T11.6,4.55l7.85,7.85q0.28,0.28 0.41,0.63Q20,13.38 20,13.75t-0.14,0.72T19.45,15.1l-4.34,4.35q-0.28,0.28-0.63,0.41T13.76,20t-0.73-0.14T12.4,19.45Z"/></svg> </button> <button class="fullscreen-btn" id="fullscreen-btn" title="Fullscreen"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M5,19H7q0.43,0 0.71,0.29T8,20T7.71,20.71T7,21H4q-0.42,0-0.71-0.29Q3,20.43 3,20V17q0-0.43 0.29-0.71T4,16t0.71,0.29T5,17v2Zm14,0V17q0-0.43 0.29-0.71T20,16q0.43,0 0.71,0.29T21,17v3q0,0.43-0.29,0.71T20,21H17q-0.43,0-0.71-0.29Q16,20.43 16,20t0.29-0.71T17,19h2ZM5,5V7Q5,7.43 4.71,7.71T4,8T3.29,7.71Q3,7.43 3,7V4Q3,3.57 3.29,3.29T4,3H7Q7.43,3 7.71,3.29T8,4Q8,4.42 7.71,4.71T7,5H5ZM19,5H17q-0.43,0-0.71-0.29T16,4q0-0.43 0.29-0.71T17,3h3q0.43,0 0.71,0.29T21,4V7q0,0.43-0.29,0.71T20,8T19.29,7.71Q19,7.43 19,7V5Z"/></svg> </button> </div> <button class="cinema-btn" id="cinema-btn" type="button" aria-label="Hide options" title="Hide options"> <svg class="hide-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,13.4L7.1,18.3q-0.28,0.27-0.7,0.27T5.7,18.3q-0.27-0.28-0.27-0.7T5.7,16.9L10.6,12L5.7,7.1Q5.43,6.82 5.43,6.4T5.7,5.7T6.4,5.43T7.1,5.7L12,10.6l4.9-4.9q0.27-0.27 0.7-0.27T18.3,5.7t0.27,0.7T18.3,7.1L13.4,12l4.9,4.9q0.27,0.28 0.27,0.7q0,0.42-0.27,0.7t-0.7,0.27T16.9,18.3L12,13.4Z"/></svg> </button> </div> </div> <!-- Playback Controls --> <div class="controls" id="controls"> <button class="control-btn" id="rewind"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M19.95,16.98l-6.2-4.15q-0.22-0.15-0.34-0.36T13.3,12t0.11-0.46t0.34-0.36l6.2-4.15q0.13-0.1 0.27-0.13q0.15-0.02 0.27-0.02q0.4,0 0.7,0.27q0.3,0.28 0.3,0.73v8.25q0,0.45-0.3,0.73t-0.7,0.27q-0.13,0-0.27-0.02t-0.27-0.13Zm-10,0l-6.2-4.15q-0.22-0.15-0.34-0.36T3.3,12t0.11-0.46t0.34-0.36l6.2-4.15q0.13-0.1 0.28-0.13q0.15-0.02 0.27-0.02q0.4,0 0.7,0.27q0.3,0.28 0.3,0.73v8.25q0,0.45-0.3,0.73t-0.7,0.27q-0.13,0-0.27-0.02T9.95,16.98Z"/></svg> </button> <button class="control-btn" id="play-pause" title="Play"> <svg viewBox="0 -960 960 960"> <path d="M340-302.23v-355.54q0-15.84 10.85-26 10.84-10.15 25.31-10.15 4.61 0 9.53 1.31 4.93 1.3 9.54 3.92l279.84 178.15q8.24 5.62 12.35 13.46 4.12 7.85 4.12 17.08 0 9.23-4.12 17.08-4.11 7.84-12.35 13.46L395.23-271.31q-4.61 2.62-9.54 3.92-4.92 1.31-9.53 1.31-14.47 0-25.31-10.15-10.85-10.16-10.85-26Z"></path> </svg></button> <button class="control-btn" id="forward"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M2.5,16.13V7.88q0-0.45 0.3-0.73Q3.1,6.88 3.5,6.88q0.13,0 0.28,0.02Q3.93,6.93 4.05,7.02l6.2,4.15q0.23,0.15 0.34,0.36T10.7,12t-0.11,0.46q-0.11,0.21-0.34,0.36l-6.2,4.15q-0.12,0.1-0.27,0.13T3.5,17.13q-0.4,0-0.7-0.27T2.5,16.13Zm10,0V7.88q0-0.45 0.3-0.73q0.3-0.27 0.7-0.27q0.13,0 0.28,0.02q0.15,0.03 0.28,0.13l6.2,4.15q0.23,0.15 0.34,0.36T20.7,12t-0.11,0.46q-0.11,0.21-0.34,0.36l-6.2,4.15q-0.13,0.1-0.28,0.13T13.5,17.13q-0.4,0-0.7-0.27t-0.3-0.73Z"/></svg> </button> <div class="progress-wrapper" id="progress-wrapper"> <div class="progress-container" id="progress-container"> <div id="progress"></div> </div> </div> <div class="time" id="time">0:00 / 0:00</div> <button class="control-btn" id="repeat-btn" type="button" aria-label="Repeat off" title="Repeat off"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6,12.05q0,0.4 0.05,0.79Q6.1,13.23 6.23,13.6q0.13,0.42-0.03,0.81T5.68,14.98q-0.4,0.2-0.79,0.04T4.38,14.43q-0.2-0.57-0.29-1.17T4,12.05Q4,8.7 6.33,6.35T12,4h0.18l-0.9-0.9Q11,2.82 11,2.4t0.28-0.7q0.28-0.28 0.7-0.28t0.7,0.28l2.6,2.6q0.3,0.3 0.3,0.7t-0.3,0.7l-2.6,2.6q-0.28,0.28-0.7,0.28T11.28,8.3T11,7.6q0-0.42 0.28-0.7L12.18,6H12Q9.5,6 7.75,7.76T6,12.05Zm12-0.1q0-0.4-0.05-0.79q-0.05-0.39-0.17-0.76Q17.65,9.98 17.8,9.59t0.52-0.56q0.4-0.2 0.79-0.04t0.51,0.59q0.2,0.57 0.29,1.18T20,11.95q0,3.35-2.32,5.7T12,20H11.83l0.9,0.9Q13,21.18 13,21.6t-0.27,0.7t-0.7,0.27t-0.7-0.27l-2.6-2.6q-0.3-0.3-0.3-0.7t0.3-0.7l2.6-2.6q0.28-0.28 0.7-0.28t0.7,0.28T13,16.4q0,0.43-0.27,0.7L11.83,18H12q2.5,0 4.25-1.76T18,11.95Z"/></svg> </button> <div class="volume-group"> <button class="control-btn" id="volume-btn" title="Mute"> <svg viewBox="0 0 24 24"> <path d="M20.8,4.293A1,1,0,0,0,19.39,5.707a8.911,8.911,0,0,1,0,12.586A1,1,0,1,0,20.8,19.707,10.911,10.911,0,0,0,20.8,4.293Z"></path> <path d="M18.093,7.293a1,1,0,1,0-1.414,1.414,4.664,4.664,0,0,1,0,6.586,1,1,0,1,0,1.414,1.414A6.665,6.665,0,0,0,18.093,7.293Z"></path> <path d="M13.819.207A12.055,12.055,0,0,0,6.268,5H5a5.006,5.006,0,0,0-5,5v4a5.006,5.006,0,0,0,5,5H6.269a12.051,12.051,0,0,0,7.55,4.793A1,1,0,0,0,15,22.81V1.19A1,1,0,0,0,13.819.207Z"></path> </svg> </button> <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8"> </div> </div> <!-- Settings --> <div class="settings" id="settings-panel"> <h2 style="text-align:left;display:flex;justify-content:flex-start;align-items:center;gap:5px;"> <svg style="width:35px;height:35px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#e3e3e3"> <path d="M210-280h540q37.23 0 63.62-26.38Q840-332.77 840-370v-220q0-37.23-26.38-63.62Q787.23-680 750-680H210q-37.23 0-63.62 26.38Q120-627.23 120-590v220q0 37.23 26.38 63.62Q172.77-280 210-280Zm90 60h-90q-62.15 0-106.08-43.92Q60-307.85 60-370v-220q0-62.15 43.92-106.08Q147.85-740 210-740h540q62.15 0 106.08 43.92Q900-652.15 900-590v220q0 62.15-43.92 106.08Q812.15-220 750-220h-90q0 14.69-10.35 25.04-10.34 10.34-25.04 10.34H335.39q-14.7 0-25.04-10.34Q300-205.31 300-220Z"></path> </svg> BsTv </h2> <div style="margin-top:0px"> <label>Video</label> <input type="file" id="video-upload" accept="video/*" style="width:100%;padding:10px 12px;border-radius:35px; box-shadow:inset -0.8px 0 0 #00000047, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #00000047, inset 0 -0.8px 0 #ffffff1f; background:rgb(255 255 255 / 10%); backdrop-filter:blur(8px);font-weight:200;"> </div> <div style="margin-top:15px"> <label> Blur <span id="blur-value">18</span>px </label> <input type="range" id="blur-slider" min="0" max="40" value="18" style="width:100%"> </div> <div style="margin-top:15px"> <label> Background <span id="opacity-value">0.75</span> </label> <input type="range" id="opacity-slider" min="0.1" max="1" step="0.01" value="0.75" style="width:100%"> </div> <!-- NEW: Video Curve --> <div style="margin-top:15px"> <label> Curve <span id="curve-value">130</span>px </label> <input type="range" id="curve-slider" min="0" max="200" value="144" step="1" style="width:100%"> </div> <!-- NEW: Video Width --> <div style="margin-top:15px"> <label> Width <span id="video-width-value">55</span>% </label> <input type="range" id="video-width-slider" min="30" max="100" value="55" step="1" style="width:100%"> </div> </div> </div> </div>
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"> <meta name="theme-color" content="#000000"> <title>BsTv</title> <link rel="icon" href="https://i.ibb.co/27GXWVgg/BS.png"> <style> @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); :root { --glass: rgba(30,30,36,.78); --video-radius: 130px; --video-scale: .75; } * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; } html, body { width: 100%; height: 100%; overflow: hidden; background: #000; } body { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color: white; height: 100vh; height: 100dvh; user-select: none; } .container { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; isolation: isolate; } #bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) saturate(1.4); transform: scale(1.08); opacity: .75; z-index: 1; pointer-events: none; } #main-video { position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover; border-radius: var(--video-radius); transform: translate(-50%,-50%) scale(var(--video-scale)); transform-origin: center; z-index: 2; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-radius .35s ease; } .ui-overlay { position: absolute; inset: 0; z-index: 10; pointer-events: none; } .top-bar { position: absolute; top: 0; left: 0; right: 0; padding: 20px 10px; display: flex; align-items: center; justify-content: space-between; z-index: 30; transition: opacity .35s ease; } .header { font-size: 35px; font-weight: 700; display: flex; align-items: center; gap: 5px; } .mainoptions, .controls, .cinema-btn, .settings { box-shadow: inset -.8px 0 0 #00000047, inset 0 .8px 0 #ffffff1f, inset .8px 0 0 #00000047, inset 0 -.8px 0 #ffffff1f; background: rgb(255 255 255 / 10%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); } .mainoptions { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 10px; border-radius: 999px; } .cinema-btn { width: 45px; height: 45px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto; } .fullscreen-btn, .rotate-btn { border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto; } svg { width: 26px; height: 26px; fill: white; flex-shrink: 0; } .controls { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: calc(100% - 20px); max-width: 700px; height: 48px; padding: 0 5px; border-radius: 999px; display: flex; align-items: center; gap: 5px; pointer-events: auto; z-index: 30; overflow: hidden; } .control-btn { width: 40px; height: 40px; flex-shrink: 0; border: 0; border-radius: 50%; background: transparent; color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s ease, transform .2s ease; } .control-btn:active { transform: scale(.88); } .control-btn:hover { background: rgba(255,255,255,.15); } .progress-wrapper { flex: 1; min-width: 40px; height: 28px; display: flex; align-items: center; cursor: pointer; } .progress-container { position: relative; width: 100%; height: 5px; background: rgba(255,255,255,.2); border-radius: 99px; } #progress { width: 0; height: 100%; background: white; border-radius: 99px; position: relative; } #progress::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; background: white; border-radius: 50%; opacity: 0; transition: opacity .2s; } .progress-wrapper:hover #progress::after { opacity: 1; } .time { font-size: 13px; font-weight: 500; min-width: 92px; text-align: center; white-space: nowrap; } .volume-group { display: flex; align-items: center; gap: 5px; } #volume-slider { width: 90px; accent-color: white; height: 3px; } input[type=range] { accent-color: white; appearance: none; background: #ffffff3d; border-radius: 999px; height: 4px; } .settings { position: absolute; top: 75px; right: 10px; width: 165px; max-height: calc(100dvh - 145px); overflow-y: auto; border-radius: 15px; padding: 10px; z-index: 30; pointer-events: auto; text-align: center; scrollbar-width: none; transition: opacity .3s ease, transform .3s ease; } .settings::-webkit-scrollbar { display: none; } .settings h2 { font-size: 21px; display: flex; align-items: center; gap: 5px; } .setting-item { margin-top: 15px; text-align: left; } .setting-item label { display: block; font-size: 12px; margin-bottom: 7px; } .setting-item input[type=range] { width: 100%; } #video-upload { width: 100%; padding: 9px; color: white; font-size: 10px; border-radius: 20px; background: rgb(255 255 255 / 10%); border: 0; } .ui-hidden .top-bar > .header, .ui-hidden .top-bar .mainoptions, .ui-hidden .controls, .ui-hidden .settings { opacity: 0; pointer-events: none; transform: translateY(8px); } .ui-hidden .cinema-btn { opacity: 1; pointer-events: auto; } #repeat-btn.active { background: rgba(255,255,255,.2); } /* FULLSCREEN */ #main-container:fullscreen, #main-container:-webkit-full-screen, #main-container.force-fullscreen { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #000; z-index: 99999; border-radius: 0; overflow: hidden; } /* NORMAL FULLSCREEN VIDEO */ #main-container:fullscreen #main-video, #main-container:-webkit-full-screen #main-video, #main-container.force-fullscreen #main-video { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; border-radius: 0; transform: translate(-50%,-50%); } /* ROTATION FALLBACK: PORTRAIT VIEWPORT */ #main-container.force-fullscreen #main-video.rotated, #main-container:fullscreen #main-video.rotated, #main-container:-webkit-full-screen #main-video.rotated { width: 100dvh; height: 100vw; max-width: none; max-height: none; object-fit: contain; border-radius: 0; transform: translate(-50%,-50%) rotate(90deg); } /* BACKGROUND */ #main-container:fullscreen #bg-video, #main-container:-webkit-full-screen #bg-video, #main-container.force-fullscreen #bg-video { width: 100%; height: 100%; border-radius: 0; } /* ACTUAL LANDSCAPE SCREEN */ @media (orientation: landscape) { #main-container:fullscreen #main-video.rotated, #main-container:-webkit-full-screen #main-video.rotated, #main-container.force-fullscreen #main-video.rotated { width: 100%; height: 100%; object-fit: contain; transform: translate(-50%,-50%); } } @media (max-width: 768px) { .top-bar { padding: max(12px,env(safe-area-inset-top)) 12px 10px; gap: 8px; } .header { font-size: 23px; gap: 2px; } .header svg { width: 38px !important; height: 38px !important; } .mainoptions { gap: 10px; padding: 0 8px; } .cinema-btn { width: 40px; height: 40px; } .controls { bottom: max(12px,env(safe-area-inset-bottom)); height: 48px; gap: 2px; padding: 0 5px; } .control-btn { width: 35px; height: 35px; } .progress-wrapper { display: none; } .time { min-width: 70px; font-size: 11px; } #volume-slider { width: 65px; } #main-video { object-fit: contain; border-radius: min(var(--video-radius),10vw); } .settings { top: calc(60px + env(safe-area-inset-top)); width: min(165px,calc(100vw - 20px)); } /* Show seek bar in mobile fullscreen */ #main-container:fullscreen .progress-wrapper, #main-container:-webkit-full-screen .progress-wrapper, #main-container.force-fullscreen .progress-wrapper { display: flex; } } @media (max-width: 380px) { .header { font-size: 20px; } .controls { gap: 0; } .control-btn { width: 31px; } .time { min-width: 65px; font-size: 10px; } #volume-slider { width: 36px; } } /* SMOOTH TRANSITIONS */ #main-video, #bg-video, .controls, .settings, .top-bar, .cinema-btn { transition: opacity .35s ease, transform .35s ease, border-radius .35s ease; } .rotate-btn:active, .fullscreen-btn:active, .cinema-btn:active { transform: scale(.9); } /* FULLSCREEN MOBILE LANDSCAPE CONTROLS */ @media (orientation: landscape) and (max-height: 600px) { #main-container:fullscreen .top-bar, #main-container:-webkit-full-screen .top-bar, #main-container.force-fullscreen .top-bar { padding: 8px 14px; } #main-container:fullscreen .controls, #main-container:-webkit-full-screen .controls, #main-container.force-fullscreen .controls { bottom: 10px; max-width: 850px; } #main-container:fullscreen .settings, #main-container:-webkit-full-screen .settings, #main-container.force-fullscreen .settings { top: 55px; max-height: calc(100dvh - 120px); } } </style> </head> <body> <div class="container" id="main-container"> <video id="bg-video" loop muted playsinline></video> <video id="main-video" playsinline></video> <div class="ui-overlay"> <!-- Header --> <div class="top-bar" id="top-bar"> <div class="header"> <svg style="width:50px;height:50px" viewBox="0 -960 960 960"> <path d="M210-280h540q37.23 0 63.62-26.38Q840-332.77 840-370v-220q0-37.23-26.38-63.62Q787.23-680 750-680H210q-37.23 0-63.62 26.38Q120-627.23 120-590v220q0 37.23 26.38 63.62Q172.77-280 210-280Zm90 60h-90q-62.15 0-106.08-43.92Q60-307.85 60-370v-220q0-62.15 43.92-106.08Q147.85-740 210-740h540q62.15 0 106.08 43.92Q900-652.15 900-590v220q0 62.15-43.92 106.08Q812.15-220 750-220h-90q0 14.69-10.35 25.04-10.34 10.34-25.04 10.34H335.39q-14.7 0-25.04-10.34Q300-205.31 300-220Z"/> </svg> <span>BsTv</span> </div> <div style="display:flex;gap:10px;"> <div class="mainoptions"> <button class="rotate-btn" id="rotate-btn" title="Rotate"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6,12.05q0,0.4 0.05,0.79Q6.1,13.23 6.23,13.6q0.13,0.42-0.03,0.81T5.68,14.98q-0.4,0.2-0.79,0.04T4.38,14.43q-0.2-0.57-0.29-1.17T4,12.05Q4,8.7 6.33,6.35T12,4h0.18l-0.9-0.9Q11,2.82 11,2.4t0.28-0.7q0.28-0.28 0.7-0.28t0.7,0.28l2.6,2.6q0.3,0.3 0.3,0.7t-0.3,0.7l-2.6,2.6q-0.28,0.28-0.7,0.28T11.28,8.3T11,7.6q0-0.42 0.28-0.7L12.18,6H12Q9.5,6 7.75,7.76T6,12.05Zm12-0.1q0-0.4-0.05-0.79q-0.05-0.39-0.17-0.76Q17.65,9.98 17.8,9.59t0.52-0.56q0.4-0.2 0.79-0.04t0.51,0.59q0.2,0.57 0.29,1.18T20,11.95q0,3.35-2.32,5.7T12,20H11.83l0.9,0.9Q13,21.18 13,21.6t-0.27,0.7t-0.7,0.27t-0.7-0.27l-2.6-2.6q-0.3-0.3-0.3-0.7t0.3-0.7l2.6-2.6q0.28-0.28 0.7-0.28t0.7,0.28T13,16.4q0,0.43-0.27,0.7L11.83,18H12q2.5,0 4.25-1.76T18,11.95Z"/></svg> </button> <button class="fullscreen-btn" id="fullscreen-btn" title="Fullscreen"> <svg viewBox="0 0 24 24"> <path d="M5 19H7q.43 0 .71.29T8 20t-.29.71T7 21H4q-.42 0-.71-.29Q3 20.43 3 20V17q0-.43.29-.71T4 16t.71.29T5 17v2Zm14 0V17q0-.43.29-.71T20 16q.43 0 .71.29T21 17v3q0 .43-.29.71T20 21H17q-.43 0-.71-.29Q16 20.43 16 20t.29-.71T17 19h2ZM5 5V7Q5 7.43 4.71 7.71T4 8t-.71-.29Q3 7.43 3 7V4q0-.43.29-.71T4 3H7q.43 0 .71.29T8 4q0 .42-.29.71T7 5H5ZM19 5H17q-.43 0-.71-.29T16 4q0-.43.29-.71T17 3h3q.43 0 .71.29T21 4V7q0 .43-.29.71T20 8t-.71-.29Q19 7.43 19 7V5Z"/> </svg> </button> </div> <button class="cinema-btn" id="cinema-btn" title="Hide options"> <svg viewBox="0 0 24 24"> <path d="M12 13.4 7.1 18.3q-.28.27-.7.27t-.7-.27q-.27-.28-.27-.7t.27-.7l4.9-4.9-4.9-4.9q-.27-.28-.27-.7t.27-.7q.28-.27.7-.27t.7.27l4.9 4.9 4.9-4.9q.27-.27.7-.27t.7.27q.27.28.27.7t-.27.7l-4.9 4.9 4.9 4.9q.27.28.27.7t-.27.7q-.27.27-.7.27t-.7-.27Z"/> </svg> </button> </div> </div> <!-- Playback controls --> <div class="controls" id="controls"> <button class="control-btn" id="rewind" title="Rewind 10 seconds"> <svg viewBox="0 0 24 24"> <path d="M19.95 16.98 13.75 12.83q-.22-.15-.34-.36T13.3 12t.11-.46.34-.36l6.2-4.15q.13-.1.27-.13.15-.02.27-.02.4 0 .7.27.3.28.3.73v8.25q0 .45-.3.73t-.7.27q-.13 0-.27-.02t-.27-.13Zm-10 0-6.2-4.15q-.22-.15-.34-.36T3.3 12t.11-.46.34-.36l6.2-4.15q.13-.1.28-.13.15-.02.27-.02.4 0 .7.27.3.28.3.73v8.25q0 .45-.3.73t-.7.27q-.13 0-.27-.02Z"/> </svg> </button> <button class="control-btn" id="play-pause" title="Play"> <svg viewBox="0 0 24 24"> <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z"/> </svg> </button> <button class="control-btn" id="forward" title="Forward 10 seconds"> <svg viewBox="0 0 24 24"> <path d="M2.5 16.13V7.88q0-.45.3-.73.3-.27.7-.27.13 0 .28.02.15.03.27.12l6.2 4.15q.23.15.34.36t.11.47q0 .25-.11.46-.11.21-.34.36l-6.2 4.15q-.12.1-.27.13-.15.02-.28.02-.4 0-.7-.27t-.3-.73Zm10 0V7.88q0-.45.3-.73.3-.27.7-.27.13 0 .28.02.15.03.28.13l6.2 4.15q.23.15.34.36t.1.46q0 .25-.1.46-.11.21-.34.36l-6.2 4.15q-.13.1-.28.13-.15.02-.28.02-.4 0-.7-.27t-.3-.73Z"/> </svg> </button> <div class="progress-wrapper" id="progress-wrapper"> <div class="progress-container" id="progress-container"> <div id="progress"></div> </div> </div> <div class="time" id="time">0:00 / 0:00</div> <button class="control-btn" id="repeat-btn" title="Repeat off"> <svg viewBox="0 0 24 24"> <path d="M6 12.05q0 .4.05.79.05.39.18.76.13.42-.03.81t-.52.57q-.4.2-.79.04t-.51-.59q-.2-.57-.29-1.17T4 12.05Q4 8.7 6.33 6.35T12 4h.18l-.9-.9Q11 2.82 11 2.4t.28-.7q.28-.28.7-.28t.7.28l2.6 2.6q.3.3.3.7t-.3.7l-2.6 2.6q-.28.28-.7.28T11.28 8.3 11 7.6q0-.42.28-.7L12.18 6H12q-2.5 0-4.25 1.76T6 12.05Zm12-.1q0-.4-.05-.79-.05-.39-.17-.76-.13-.42.02-.81t.53-.56q.4-.2.79-.04t.51.59q.2.57.29 1.18T20 11.95q0 3.35-2.32 5.7T12 20h-.17l.9.9q.27.28.27.7t-.27.7q-.28.28-.7.28t-.7-.28l-2.6-2.6q-.3-.3-.3-.7t.3-.7l2.6-2.6q.28-.28.7-.28t.7.28.27.7q0 .43-.27.7l-.9.9H12q2.5 0 4.25-1.76T18 11.95Z"/> </svg> </button> <div class="volume-group"> <button class="control-btn" id="volume-btn" title="Mute"> <svg viewBox="0 0 24 24"> <path d="M20.8 4.293A1 1 0 0 0 19.39 5.707a8.911 8.911 0 0 1 0 12.586A1 1 0 1 0 20.8 19.707a10.911 10.911 0 0 0 0-15.414Z"/> <path d="M18.093 7.293a1 1 0 1 0-1.414 1.414 4.664 4.664 0 0 1 0 6.586 1 1 0 1 0 1.414 1.414 6.665 6.665 0 0 0 0-9.414Z"/> <path d="M13.819.207A12.055 12.055 0 0 0 6.268 5H5a5.006 5.006 0 0 0-5 5v4a5.006 5.006 0 0 0 5 5h1.269a12.051 12.051 0 0 0 7.55 4.793A1 1 0 0 0 15 22.81V1.19a1 1 0 0 0-1.181-.983Z"/> </svg> </button> <input type="range" id="volume-slider" min="0" max="1" step=".01" value=".8"> </div> </div> <!-- Settings --> <div class="settings" id="settings-panel"> <h2> <svg viewBox="0 -960 960 960" style="width:35px;height:35px"> <path d="M210-280h540q37.23 0 63.62-26.38Q840-332.77 840-370v-220q0-37.23-26.38-63.62Q787.23-680 750-680H210q-37.23 0-63.62 26.38Q120-627.23 120-590v220q0 37.23 26.38 63.62Q172.77-280 210-280Z"/> </svg> BsTv </h2> <div class="setting-item"> <label>Video</label> <input type="file" id="video-upload" accept="video/*"> </div> <div class="setting-item"> <label>Blur <span id="blur-value">18</span>px</label> <input type="range" id="blur-slider" min="0" max="40" value="18"> </div> <div class="setting-item"> <label>Background <span id="opacity-value">0.75</span></label> <input type="range" id="opacity-slider" min=".1" max="1" step=".01" value=".75"> </div> <div class="setting-item"> <label>Curve <span id="curve-value">130</span>px</label> <input type="range" id="curve-slider" min="0" max="200" value="130"> </div> <div class="setting-item"> <label>Width <span id="video-width-value">75</span>%</label> <input type="range" id="video-width-slider" min="30" max="100" value="75"> </div> </div> </div> </div>
 <script>
+
+/* ELEMENTS */
 
 const mainVideo = document.getElementById('main-video');
 const bgVideo = document.getElementById('bg-video');
 const container = document.getElementById('main-container');
 
-document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('gesturestart', e => e.preventDefault());
-
 const playPauseBtn = document.getElementById('play-pause');
 const progressContainer = document.getElementById('progress-container');
 const progressBar = document.getElementById('progress');
 const timeDisplay = document.getElementById('time');
+
 const volumeSlider = document.getElementById('volume-slider');
 const volumeBtn = document.getElementById('volume-btn');
+
 const cinemaBtn = document.getElementById('cinema-btn');
 const fullscreenBtn = document.getElementById('fullscreen-btn');
 const rotateBtn = document.getElementById('rotate-btn');
@@ -21,18 +22,39 @@ const repeatBtn = document.getElementById('repeat-btn');
 
 let isCinemaMode = false;
 let isRotated = false;
-let previousVolume = 0.8;
+let previousVolume = .8;
 let currentVideoURL = null;
 
+
+/* ICONS - ORIGINAL SVG PATHS */
+
 const playSVG = `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M16,19q-0.82,0-1.41-0.59T14,17V7q0-0.82 0.59-1.41T16,5t1.41,0.59Q18,6.18 18,7V17q0,0.82-0.59,1.41T16,19ZM8,19q-0.82,0-1.41-0.59T6,17V7Q6,6.18 6.59,5.59T8,5Q8.83,5 9.41,5.59Q10,6.18 10,7V17q0,0.82-0.59,1.41Q8.83,19 8,19Z"/></svg>
-`;
+<svg viewBox="0 0 24 24">
+<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z"/>
+</svg>`;
 
 const pauseSVG = `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M8,17.18V6.82Q8,6.4 8.3,6.11Q8.6,5.82 9,5.82q0.13,0 0.26,0.04T9.53,5.97l8.15,5.18q0.23,0.15 0.34,0.38q0.11,0.23 0.11,0.48t-0.11,0.47t-0.34,0.38L9.53,18.02Q9.4,18.1 9.26,18.14Q9.13,18.18 9,18.18q-0.4,0-0.7-0.29T8,17.18Z"/></svg>`;
+<svg viewBox="0 0 24 24">
+<path d="M7 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm7 0h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+</svg>`;
+
+const volumeSVG = `
+<svg viewBox="0 0 24 24">
+<path d="M20.8 4.293A1 1 0 0 0 19.39 5.707a8.911 8.911 0 0 1 0 12.586A1 1 0 1 0 20.8 19.707a10.911 10.911 0 0 0 0-15.414Z"/>
+<path d="M18.093 7.293a1 1 0 1 0-1.414 1.414 4.664 4.664 0 0 1 0 6.586 1 1 0 1 0 1.414 1.414 6.665 6.665 0 0 0 0-9.414Z"/>
+<path d="M13.819.207A12.055 12.055 0 0 0 6.268 5H5a5.006 5.006 0 0 0-5 5v4a5.006 5.006 0 0 0 5 5h1.269a12.051 12.051 0 0 0 7.55 4.793A1 1 0 0 0 15 22.81V1.19a1 1 0 0 0-1.181-.983Z"/>
+</svg>`;
+
+const muteSVG = `
+<svg viewBox="0 0 24 24">
+<path d="M14 23.8a1 1 0 0 1-.18-.02c-3-.55-5.75-2.3-7.55-4.79H5a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5h1.27A12 12 0 0 1 13.82.2a1 1 0 0 1 1.18.99v21.62a1 1 0 0 1-1 1Z"/>
+</svg>`;
+
+
+/* PLAYBACK */
 
 function formatTime(seconds) {
-    if (!Number.isFinite(seconds)) return "0:00";
+    if (!Number.isFinite(seconds)) return '0:00';
 
     const min = Math.floor(seconds / 60);
     const sec = Math.floor(seconds % 60);
@@ -41,9 +63,15 @@ function formatTime(seconds) {
 }
 
 function updateProgress() {
-    if (!mainVideo.duration) return;
+    if (!Number.isFinite(mainVideo.duration)) {
+        timeDisplay.textContent = '0:00 / 0:00';
+        progressBar.style.width = '0%';
+        return;
+    }
 
-    const percent = (mainVideo.currentTime / mainVideo.duration) * 100;
+    const percent = mainVideo.duration > 0
+        ? (mainVideo.currentTime / mainVideo.duration) * 100
+        : 0;
 
     progressBar.style.width = `${percent}%`;
 
@@ -52,57 +80,14 @@ function updateProgress() {
 }
 
 function updatePlayButton() {
-    playPauseBtn.innerHTML = mainVideo.paused ? playSVG : pauseSVG;
-    playPauseBtn.title = mainVideo.paused ? 'Play' : 'Pause';
+    playPauseBtn.innerHTML = mainVideo.paused
+        ? playSVG
+        : pauseSVG;
+
+    playPauseBtn.title = mainVideo.paused
+        ? 'Play'
+        : 'Pause';
 }
-
-// Cinema Mode
-
-const hideCinemaIcon = `
-<svg class="hide-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,13.4L7.1,18.3q-0.28,0.27-0.7,0.27T5.7,18.3q-0.27-0.28-0.27-0.7T5.7,16.9L10.6,12L5.7,7.1Q5.43,6.82 5.43,6.4T5.7,5.7T6.4,5.43T7.1,5.7L12,10.6l4.9-4.9q0.27-0.27 0.7-0.27T18.3,5.7t0.27,0.7T18.3,7.1L13.4,12l4.9,4.9q0.27,0.28 0.27,0.7q0,0.42-0.27,0.7t-0.7,0.27T16.9,18.3L12,13.4Z"/></svg>
-`;
-
-const showCinemaIcon = `
-<svg class="show-icon" <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M4,18q-0.42,0-0.71-0.29Q3,17.43 3,17t0.29-0.71T4,16H15q0.43,0 0.71,0.29T16,17t-0.29,0.71T15,18H4Zm14.9-1.7l-3.6-3.6Q15,12.4 15,12t0.3-0.7l3.6-3.6q0.27-0.27 0.7-0.27T20.3,7.7t0.28,0.7T20.3,9.1L17.4,12l2.9,2.9q0.28,0.27 0.28,0.7T20.3,16.3q-0.27,0.27-0.7,0.27T18.9,16.3ZM4,13q-0.42,0-0.71-0.29Q3,12.43 3,12t0.29-0.71T4,11h8q0.43,0 0.71,0.29T13,12t-0.29,0.71T12,13H4ZM4,8Q3.58,8 3.29,7.71Q3,7.43 3,7T3.29,6.29T4,6H15q0.43,0 0.71,0.29T16,7T15.71,7.71T15,8H4Z"/></svg>
-`;
-
-function updateCinemaButton() {
-    cinemaBtn.innerHTML = isCinemaMode ? showCinemaIcon : hideCinemaIcon;
-
-    cinemaBtn.setAttribute(
-        'aria-label',
-        isCinemaMode ? 'Show options' : 'Hide options'
-    );
-
-    cinemaBtn.title = isCinemaMode ? 'Show options' : 'Hide options';
-}
-
-cinemaBtn.addEventListener('click', () => {
-    isCinemaMode = !isCinemaMode;
-
-    container.classList.toggle('ui-hidden', isCinemaMode);
-
-    updateCinemaButton();
-});
-
-updateCinemaButton();
-
-// Repeat / Loop
-
-repeatBtn.addEventListener('click', () => {
-    mainVideo.loop = !mainVideo.loop;
-
-    repeatBtn.classList.toggle('active', mainVideo.loop);
-
-    repeatBtn.setAttribute(
-        'aria-label',
-        mainVideo.loop ? 'Repeat on' : 'Repeat off'
-    );
-
-    repeatBtn.title = mainVideo.loop ? 'Repeat on' : 'Repeat off';
-});
-
-// Playback
 
 playPauseBtn.addEventListener('click', () => {
     if (mainVideo.paused) {
@@ -128,7 +113,8 @@ document.getElementById('rewind').addEventListener('click', () => {
     mainVideo.currentTime = Math.max(0, mainVideo.currentTime - 10);
 });
 
-// Progress
+
+/* PROGRESS */
 
 progressContainer.addEventListener('click', e => {
     if (!Number.isFinite(mainVideo.duration)) return;
@@ -143,22 +129,24 @@ progressContainer.addEventListener('click', e => {
     mainVideo.currentTime = percentage * mainVideo.duration;
 });
 
-// Volume
 
-const volumeSVG = `
-<svg viewBox="0 0 24 24">
-<path d="M20.8,4.293A1,1,0,0,0,19.39,5.707a8.911,8.911,0,0,1,0,12.586A1,1,0,1,0,20.8,19.707,10.911,10.911,0,0,0,20.8,4.293Z"/>
-<path d="M18.093,7.293a1,1,0,1,0-1.414,1.414,4.664,4.664,0,0,1,0,6.586,1,1,0,1,0,1.414,1.414A6.665,6.665,0,0,0,18.093,7.293Z"/>
-<path d="M13.819.207A12.055,12.055,0,0,0,6.268,5H5a5.006,5.006,0,0,0-5,5v4a5.006,5.006,0,0,0,5,5H6.269a12.051,12.051,0,0,0,7.55,4.793A1,1,0,0,0,15,22.81V1.19A1,1,0,0,0,13.819.207Z"/>
-</svg>`;
+/* REPEAT */
 
-const muteSVG = `
-<svg viewBox="0 0 24 24">
-<path d="M14.004,23.814c-.061,0-.121-.005-.181-.017-2.999-.551-5.752-2.299-7.554-4.794h-1.271C2.241,19.003-.002,16.76-.002,14.003v-4.005C-.002,7.241,2.241,4.998,4.998,4.998h1.271C8.068,2.505,10.821,.758,13.822,.204c.294-.052.594.025.821.215.229.19.36.472.36.769v21.627c0,.297-.132.579-.36.769-.181.151-.407.231-.64.231Z"/>
-</svg>`;
+repeatBtn.addEventListener('click', () => {
+    mainVideo.loop = !mainVideo.loop;
+
+    repeatBtn.classList.toggle('active', mainVideo.loop);
+
+    repeatBtn.title = mainVideo.loop
+        ? 'Repeat on'
+        : 'Repeat off';
+});
+
+
+/* VOLUME */
 
 volumeSlider.addEventListener('input', () => {
-    const vol = parseFloat(volumeSlider.value);
+    const vol = Number(volumeSlider.value);
 
     mainVideo.volume = vol;
 
@@ -179,7 +167,7 @@ volumeBtn.addEventListener('click', () => {
         volumeBtn.title = 'Unmute';
 
     } else {
-        mainVideo.volume = previousVolume || 0.8;
+        mainVideo.volume = previousVolume || .8;
         volumeSlider.value = mainVideo.volume;
 
         volumeBtn.innerHTML = volumeSVG;
@@ -187,11 +175,41 @@ volumeBtn.addEventListener('click', () => {
     }
 });
 
-// Video Upload
+
+/* CINEMA MODE */
+
+const hideCinemaIcon = `
+<svg viewBox="0 0 24 24">
+<path d="M12 13.4 7.1 18.3q-.28.27-.7.27t-.7-.27q-.27-.28-.27-.7t.27-.7l4.9-4.9-4.9-4.9q-.27-.28-.27-.7t.27-.7q.28-.27.7-.27t.7.27l4.9 4.9 4.9-4.9q.27-.27.7-.27t.7.27q.27.28.27.7t-.27.7l-4.9 4.9 4.9 4.9q.27.28.27.7t-.27.7q-.27.27-.7.27t-.7-.27Z"/>
+</svg>`;
+
+const showCinemaIcon = `
+<svg viewBox="0 0 24 24">
+<path d="M4 18q-.42 0-.71-.29T3 17t.29-.71T4 16h11q.43 0 .71.29T16 17t-.29.71T15 18H4Zm14.9-1.7-3.6-3.6Q15 12.4 15 12t.3-.7l3.6-3.6q.27-.27.7-.27t.7.27q.28.27.28.7t-.28.7L17.4 12l2.9 2.9q.28.27.28.7t-.28.7q-.27.27-.7.27t-.7-.27ZM4 13q-.42 0-.71-.29T3 12t.29-.71T4 11h8q.43 0 .71.29T13 12t-.29.71T12 13H4ZM4 8q-.42 0-.71-.29T3 7t.29-.71T4 6h11q.43 0 .71.29T16 7t-.29.71T15 8H4Z"/>
+</svg>`;
+
+function updateCinemaButton() {
+    cinemaBtn.innerHTML = isCinemaMode ? showCinemaIcon : hideCinemaIcon;
+
+    cinemaBtn.title = isCinemaMode
+        ? 'Show options'
+        : 'Hide options';
+}
+
+cinemaBtn.addEventListener('click', () => {
+    isCinemaMode = !isCinemaMode;
+    container.classList.toggle('ui-hidden', isCinemaMode);
+    updateCinemaButton();
+});
+
+updateCinemaButton();
+
+
+/* VIDEO UPLOAD */
 
 document.getElementById('video-upload').addEventListener('change', e => {
-    const file = e.target.files[0];
 
+    const file = e.target.files[0];
     if (!file) return;
 
     if (currentVideoURL) {
@@ -200,11 +218,16 @@ document.getElementById('video-upload').addEventListener('change', e => {
 
     currentVideoURL = URL.createObjectURL(file);
 
+    mainVideo.pause();
+    bgVideo.pause();
+
     mainVideo.src = currentVideoURL;
     bgVideo.src = currentVideoURL;
 
     mainVideo.load();
     bgVideo.load();
+
+    mainVideo.volume = Number(volumeSlider.value);
 
     mainVideo.play().catch(() => {});
     bgVideo.play().catch(() => {});
@@ -212,60 +235,54 @@ document.getElementById('video-upload').addEventListener('change', e => {
     updatePlayButton();
 });
 
-// Background Blur
+
+/* BACKGROUND SETTINGS */
 
 document.getElementById('blur-slider').addEventListener('input', e => {
     const val = e.target.value;
 
     document.getElementById('blur-value').textContent = val;
-
     bgVideo.style.filter = `blur(${val}px) saturate(1.4)`;
 });
-
-// Background Opacity
 
 document.getElementById('opacity-slider').addEventListener('input', e => {
     const val = e.target.value;
 
     document.getElementById('opacity-value').textContent = val;
-
     bgVideo.style.opacity = val;
 });
 
-// NEW: Video Curve
+
+/* CURVE */
 
 const curveSlider = document.getElementById('curve-slider');
-const curveValue = document.getElementById('curve-value');
 
 curveSlider.addEventListener('input', () => {
     const value = Number(curveSlider.value);
 
-    curveValue.textContent = value;
+    document.getElementById('curve-value').textContent = value;
 
-    mainVideo.style.setProperty(
-        '--video-radius',
-        `${value}px`
-    );
+    mainVideo.style.setProperty('--video-radius', `${value}px`);
 });
 
-// NEW: Video Width
+
+/* VIDEO WIDTH */
 
 const videoWidthSlider = document.getElementById('video-width-slider');
-const videoWidthValue = document.getElementById('video-width-value');
 
 videoWidthSlider.addEventListener('input', () => {
     const value = Number(videoWidthSlider.value);
 
-    videoWidthValue.textContent = value;
-    mainVideo.style.setProperty(
-        '--video-scale',
-        value / 100
-    );
+    document.getElementById('video-width-value').textContent = value;
+
+    mainVideo.style.setProperty('--video-scale', value / 100);
 });
 
-// Sync Background Playback
+
+/* BACKGROUND SYNC */
 
 mainVideo.addEventListener('play', () => {
+    bgVideo.currentTime = mainVideo.currentTime || 0;
     bgVideo.play().catch(() => {});
 });
 
@@ -273,96 +290,160 @@ mainVideo.addEventListener('pause', () => {
     bgVideo.pause();
 });
 
-mainVideo.addEventListener('seeked', () => {
-    if (Number.isFinite(mainVideo.currentTime) &&
-        Number.isFinite(bgVideo.duration)) {
-
+mainVideo.addEventListener('seeking', () => {
+    if (Number.isFinite(mainVideo.currentTime) && bgVideo.readyState >= 1) {
         try {
             bgVideo.currentTime = mainVideo.currentTime;
-        } catch (error) {}
+        } catch (e) {}
     }
 });
 
-// Video Events
+mainVideo.addEventListener('timeupdate', () => {
+    updateProgress();
 
-mainVideo.addEventListener('timeupdate', updateProgress);
+    if (bgVideo.readyState >= 2 &&
+        Math.abs(bgVideo.currentTime - mainVideo.currentTime) > .5) {
+        try {
+            bgVideo.currentTime = mainVideo.currentTime;
+        } catch (e) {}
+    }
+});
+
 mainVideo.addEventListener('loadedmetadata', updateProgress);
+
+bgVideo.addEventListener('loadedmetadata', () => {
+    try {
+        bgVideo.currentTime = mainVideo.currentTime || 0;
+    } catch (e) {}
+});
 
 mainVideo.addEventListener('ended', () => {
     updatePlayButton();
     bgVideo.pause();
 });
 
-// Fullscreen
+
+/* =====================================
+   FULLSCREEN
+===================================== */
+
+function getNativeFullscreenElement() {
+    return document.fullscreenElement ||
+           document.webkitFullscreenElement ||
+           null;
+}
+
+function isFullscreenActive() {
+    return getNativeFullscreenElement() === container ||
+           container.classList.contains('force-fullscreen');
+}
 
 async function enterFullscreen() {
-    if (document.fullscreenElement) return true;
+
+    if (isFullscreenActive()) return true;
 
     try {
         const request = container.requestFullscreen ||
                         container.webkitRequestFullscreen;
-        if (!request) return false;
-        await request.call(container);
+
+        if (request) {
+            await request.call(container);
+        } else {
+            container.classList.add('force-fullscreen');
+        }
+
         return true;
+
     } catch (err) {
-        console.warn('Fullscreen unavailable:', err);
-        return false;
+        container.classList.add('force-fullscreen');
+        return true;
     }
 }
 
-function toggleFullscreen() {
-    if (document.fullscreenElement || document.webkitFullscreenElement) {
-        if (document.exitFullscreen) document.exitFullscreen();
-        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+function resetRotation() {
+
+    isRotated = false;
+
+    mainVideo.classList.remove('rotated');
+    bgVideo.classList.remove('rotated');
+
+    rotateBtn.style.background = 'transparent';
+
+    try {
+        if (screen.orientation?.unlock) {
+            screen.orientation.unlock();
+        }
+    } catch (e) {}
+
+}
+
+async function exitFullscreen() {
+
+    try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+            await document.exitFullscreen();
+
+        } else if (
+            document.webkitFullscreenElement &&
+            document.webkitExitFullscreen
+        ) {
+            await document.webkitExitFullscreen();
+        }
+    } catch (e) {}
+
+    container.classList.remove('force-fullscreen');
+
+    resetRotation();
+    updateFullscreenButton();
+}
+
+async function toggleFullscreen() {
+
+    if (isFullscreenActive()) {
+        await exitFullscreen();
     } else {
-        enterFullscreen();
+        await enterFullscreen();
     }
+
+    updateFullscreenButton();
 }
 
 fullscreenBtn.addEventListener('click', toggleFullscreen);
 
+
+/* FULLSCREEN ICON */
+
 function updateFullscreenButton() {
-    if (document.fullscreenElement) {
-        fullscreenBtn.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M10,15.4L4.1,21.3q-0.28,0.27-0.7,0.27T2.7,21.3T2.43,20.6T2.7,19.9L8.6,14H5q-0.42,0-0.71-0.29Q4,13.43 4,13t0.29-0.71T5,12h6q0.43,0 0.71,0.29T12,13v6q0,0.43-0.29,0.71T11,20t-0.71-0.29Q10,19.43 10,19V15.4ZM15.4,10H19q0.43,0 0.71,0.29T20,11t-0.29,0.71T19,12H13q-0.42,0-0.71-0.29Q12,11.43 12,11V5q0-0.43 0.29-0.71T13,4t0.71,0.29T14,5V8.6l5.9-5.9q0.27-0.28 0.7-0.28T21.3,2.7q0.28,0.27 0.28,0.7T21.3,4.1L15.4,10Z"/></svg>`;
-    } else {
-        fullscreenBtn.innerHTML = `
-       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M4,21q-0.42,0-0.71-0.29Q3,20.43 3,20V14q0-0.43 0.29-0.71T4,13t0.71,0.29T5,14v3.6L17.6,5H14q-0.42,0-0.71-0.29T13,4q0-0.43 0.29-0.71T14,3h6q0.43,0 0.71,0.29T21,4v6q0,0.42-0.29,0.71T20,11t-0.71-0.29Q19,10.43 19,10V6.4L6.4,19H10q0.43,0 0.71,0.29T11,20t-0.29,0.71T10,21H4Z"/></svg>`;
-    }
+
+    const active = isFullscreenActive();
+
+    fullscreenBtn.innerHTML = active ? `
+    <svg viewBox="0 0 24 24">
+    <path d="M10 15.4 4.1 21.3q-.28.27-.7.27t-.7-.27q-.28-.27-.28-.7t.28-.7l5.9-5.9H5q-.42 0-.71-.29T4 13t.29-.71T5 12h6q.43 0 .71.29T12 13v6q0 .43-.29.71T11 20t-.71-.29Q10 19.43 10 19v-3.6ZM15.4 10H19q.43 0 .71.29T20 11t-.29.71T19 12h-6q-.42 0-.71-.29Q12 11.43 12 11V5q0-.43.29-.71T13 4t.71.29T14 5v3.6l5.9-5.9q.27-.28.7-.28t.7.28q.28.27.28.7t-.28.7Z"/>
+    </svg>` : `
+    <svg viewBox="0 0 24 24">
+    <path d="M4 3h6a1 1 0 0 1 0 2H5v5a1 1 0 0 1-2 0V4a1 1 0 0 1 1-1Zm10 0h6a1 1 0 0 1 1 1v6a1 1 0 0 1-2 0V5h-5a1 1 0 0 1 0-2ZM4 13a1 1 0 0 1 1 1v5h5a1 1 0 0 1 0 2H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Zm16 0a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1 0-2h5v-5a1 1 0 0 1 1-1Z"/>
+    </svg>`;
+
+    fullscreenBtn.title = active ? 'Exit fullscreen' : 'Fullscreen';
 }
 
-function handleFullscreenChange() {
-    const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    updateFullscreenButton();
 
-    // Rotation is deliberately cleared when leaving fullscreen.
-    if (!active) {
-        isRotated = false;
-        mainVideo.classList.remove('rotated');
-        bgVideo.classList.remove('rotated');
-        rotateBtn.style.background = 'transparent';
-        try {
-            if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
-        } catch (err) {}
-    }
-}
-document.addEventListener('fullscreenchange', handleFullscreenChange);
-document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
-
-// Rotate Video
+/* =====================================
+   MOBILE ROTATION
+===================================== */
 
 rotateBtn.addEventListener('click', async () => {
-    // Never rotate the player in its normal embedded/mobile layout.
-    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        const entered = await enterFullscreen();
-        if (!entered) return;
+
+    // Rotation is only available in fullscreen.
+    if (!isFullscreenActive()) {
+        await enterFullscreen();
     }
 
     isRotated = !isRotated;
-    mainVideo.classList.toggle('rotated', isRotated);
-    bgVideo.classList.toggle('rotated', isRotated);
 
-    // Lock device orientation where supported; CSS rotation remains the fallback.
+    mainVideo.classList.toggle('rotated', isRotated);
+    bgVideo.classList.remove('rotated');
     try {
         if (screen.orientation) {
             if (isRotated && screen.orientation.lock) {
@@ -371,12 +452,68 @@ rotateBtn.addEventListener('click', async () => {
                 screen.orientation.unlock();
             }
         }
-    } catch (err) {
-        // Some browsers do not permit orientation locking; CSS rotation still works.
+    } catch (e) {
+        // CSS rotation fallback remains active.
     }
+
+    updateFullscreenButton();
 });
 
-// Keyboard Shortcuts
+
+/* ORIENTATION CHANGE */
+
+function handleOrientationChange() {
+
+    if (!isRotated || !isFullscreenActive()) return;
+
+    // In an actual landscape viewport, CSS removes the fallback
+    // rotation and the video fills the landscape screen naturally.
+    // In portrait, the fallback remains rotated.
+    updateFullscreenButton();
+}
+
+window.addEventListener('orientationchange', handleOrientationChange);
+
+if (screen.orientation) {
+    screen.orientation.addEventListener?.('change', handleOrientationChange);
+}
+
+
+/* FULLSCREEN CHANGE */
+
+function handleFullscreenChange() {
+
+    const nativeActive = getNativeFullscreenElement() === container;
+
+    if (!nativeActive &&
+        !container.classList.contains('force-fullscreen')) {
+        resetRotation();
+    }
+
+    updateFullscreenButton();
+}
+
+document.addEventListener('fullscreenchange', handleFullscreenChange);
+document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+
+
+/* ESC SUPPORT */
+
+document.addEventListener('keydown', e => {
+
+    if (e.key === 'Escape' &&
+        container.classList.contains('force-fullscreen')) {
+
+        container.classList.remove('force-fullscreen');
+
+        resetRotation();
+        updateFullscreenButton();
+    }
+
+});
+
+
+/* KEYBOARD SHORTCUTS */
 
 document.addEventListener('keydown', e => {
 
@@ -385,52 +522,76 @@ document.addEventListener('keydown', e => {
         e.target.tagName === 'TEXTAREA'
     ) return;
 
-    if (e.key === " " || e.code === "Space") {
+    if (e.key === ' ' || e.code === 'Space') {
         e.preventDefault();
         playPauseBtn.click();
     }
 
-    if (e.key === "ArrowRight") {
-        mainVideo.currentTime = Math.min(
-            mainVideo.duration || Infinity,
-            mainVideo.currentTime + 10
-        );
+    if (e.key === 'ArrowRight') {
+        if (Number.isFinite(mainVideo.duration)) {
+            mainVideo.currentTime = Math.min(
+                mainVideo.duration,
+                mainVideo.currentTime + 10
+            );
+        }
     }
 
-    if (e.key === "ArrowLeft") {
-        mainVideo.currentTime = Math.max(
-            0,
-            mainVideo.currentTime - 10
-        );
+    if (e.key === 'ArrowLeft') {
+        mainVideo.currentTime = Math.max(0, mainVideo.currentTime - 10);
     }
 
-    if (e.key.toLowerCase() === "c") cinemaBtn.click();
-    if (e.key.toLowerCase() === "f") toggleFullscreen();
-    if (e.key.toLowerCase() === "r") rotateBtn.click();
+    if (e.key.toLowerCase() === 'c') {
+        cinemaBtn.click();
+    }
+
+    if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+    }
+
+    if (e.key.toLowerCase() === 'r') {
+        rotateBtn.click();
+    }
+
 });
 
-// Mobile layout is responsive; rotation is available only in fullscreen.
 
-// Initialize
+/* PREVENT UNWANTED GESTURES */
+
+document.addEventListener('contextmenu', e => {
+    e.preventDefault();
+});
+
+document.addEventListener('gesturestart', e => {
+    e.preventDefault();
+});
+
+
+/* INITIALIZE */
 
 window.addEventListener('load', () => {
+
     mainVideo.muted = false;
-    mainVideo.volume = 0.8;
+    mainVideo.volume = .8;
+
+    volumeSlider.value = .8;
 
     updatePlayButton();
     updateFullscreenButton();
+    updateProgress();
+
 });
 
-// Clean up uploaded video URL
+
+/* CLEANUP */
 
 window.addEventListener('beforeunload', () => {
+
     if (currentVideoURL) {
         URL.revokeObjectURL(currentVideoURL);
     }
+
 });
 
 </script>
-
-
-
-</body></html>
+</body>
+</html>
